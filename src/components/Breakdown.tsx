@@ -57,21 +57,27 @@ const style = (): string => `
 /** A segment is colored by a fill of its own (a language), or by a class that reads the theme. */
 type Segment = { name: string; fill?: string; className?: string; count: number };
 
-type Props = { title: string; items: Usage[]; featured: number };
+/**
+ * `items` from `from` to `to`, drawn with their shares of all of `items`. With a
+ * `bar`, the ones before `to` fill it and the rest is one grey "Other" segment;
+ * without, only the legend is drawn (what the bar left out).
+ */
+type Props = { title: string; items: Usage[]; from?: number; to: number; bar: boolean };
 
-export const Breakdown = ({ title, items, featured }: Props) => {
+export const Breakdown = ({ title, items, from = 0, to, bar: withBar }: Props) => {
   const total = items.reduce((sum, item) => sum + item.repositories.length, 0);
   const palette = themeColors("light").palette;
-  const shown: Segment[] = items.slice(0, featured).map(({ name, repositories }, index) => {
+  const shown: Segment[] = items.slice(from, to).map(({ name, repositories }, index) => {
     const fill = languageColor(name);
     return {
       name,
       count: repositories.length,
-      ...(fill ? { fill } : { className: `c${index % palette.length}` }),
+      ...(fill ? { fill } : { className: `c${(from + index) % palette.length}` }),
     };
   });
-  const rest = total - shown.reduce((sum, item) => sum + item.count, 0);
+  const rest = withBar ? total - shown.reduce((sum, item) => sum + item.count, 0) : 0;
   const segments: Segment[] = rest > 0 ? [...shown, { name: "Other", className: "other", count: rest }] : shown;
+  const legendTop = withBar ? LEGEND_TOP : BAR_Y;
 
   // The bar: each segment as wide as its share, with 2px between them, in a rounded track.
   let at = 0;
@@ -92,11 +98,11 @@ export const Breakdown = ({ title, items, featured }: Props) => {
       x = 0;
       row++;
     }
-    const entry = { ...segment, share, x, y: LEGEND_TOP + 14 + row * ROW };
+    const entry = { ...segment, share, x, y: legendTop + 14 + row * ROW };
     x += width + GUTTER;
     return entry;
   });
-  const height = LEGEND_TOP + (row + 1) * ROW + 4;
+  const height = legendTop + (row + 1) * ROW + 4;
 
   return (
     <svg
@@ -109,17 +115,21 @@ export const Breakdown = ({ title, items, featured }: Props) => {
     >
       <title>{title}</title>
       <style>{style()}</style>
-      <clipPath id="track">
-        <rect x={0} y={BAR_Y} width={CONTENT} height={BAR_HEIGHT} rx={BAR_HEIGHT / 2} />
-      </clipPath>
       <text x={0} y={HEADING_BASELINE} className="title">
         {title}
       </text>
-      <g clipPath="url(#track)">
-        {bars.map(({ name, fill, className, x: left, width }) => (
-          <rect key={name} x={left} y={BAR_Y} width={width} height={BAR_HEIGHT} fill={fill} className={className} />
-        ))}
-      </g>
+      {withBar && (
+        <>
+          <clipPath id="track">
+            <rect x={0} y={BAR_Y} width={CONTENT} height={BAR_HEIGHT} rx={BAR_HEIGHT / 2} />
+          </clipPath>
+          <g clipPath="url(#track)">
+            {bars.map(({ name, fill, className, x: left, width }) => (
+              <rect key={name} x={left} y={BAR_Y} width={width} height={BAR_HEIGHT} fill={fill} className={className} />
+            ))}
+          </g>
+        </>
+      )}
       {legend.map(({ name, fill, className, share, x: left, y }) => (
         <g key={name}>
           <circle cx={left + DOT / 2} cy={y - 4} r={DOT / 2} fill={fill} className={className} />
@@ -135,6 +145,10 @@ export const Breakdown = ({ title, items, featured }: Props) => {
   );
 };
 
-/** The breakdown as the text of an .svg file. */
+/** The graph: the first `featured` items in a stacked bar and legend, the rest as "Other". */
 export const renderBreakdown = (title: string, items: Usage[], featured: number): string =>
-  renderToStaticMarkup(<Breakdown title={title} items={items} featured={featured} />);
+  renderToStaticMarkup(<Breakdown title={title} items={items} to={featured} bar />);
+
+/** What the graph leaves out, from `featured` to `top`, as the same legend without a bar. */
+export const renderMore = (title: string, items: Usage[], featured: number, top: number): string =>
+  renderToStaticMarkup(<Breakdown title={title} items={items} from={featured} to={top} bar={false} />);

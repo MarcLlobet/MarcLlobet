@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { percent, renderBreakdown } from "../src/components/Breakdown.tsx";
+import { percent, renderBreakdown, renderMore } from "../src/components/Breakdown.tsx";
 
 const items = [
   { name: "TypeScript", repositories: ["a", "b", "c", "d", "e", "f"] },
@@ -51,4 +51,13 @@ test("it is drawn at GitHub's sidebar sizes", () => {
   assert.match(svg, /font-size: 16px/);
   assert.match(svg, /height="8"/); // the bar
   assert.match(svg, /r="4"/); // the dot
+});
+
+test("More is the same legend for what the graph left out: no bar, shares of the whole", () => {
+  const svg = renderMore("Languages", items, 2, 4);
+  assert.match(svg, />CSS</);
+  assert.match(svg, />HTML</);
+  assert.doesNotMatch(svg, /TypeScript|C&amp;C|Shell|Other/);
+  assert.doesNotMatch(svg, /clipPath/); // no bar
+  assert.match(svg, />8\.3%</); // 1 of 12
 });

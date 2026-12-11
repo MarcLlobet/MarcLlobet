@@ -12,8 +12,8 @@ import process from "node:process";
 import { config } from "./config.ts";
 import { freshResponses, listRepositories, loadCache, readRepository, saveCache } from "./github.ts";
 import { buildProfile, isCounted, yearsBefore, type Profile } from "./profile.ts";
-import { renderBreakdown } from "./components/Breakdown.tsx";
-import { CHARTS, renderReadme } from "./components/Readme.tsx";
+import { renderBreakdown, renderMore } from "./components/Breakdown.tsx";
+import { CHARTS, renderReadme, restOf } from "./components/Readme.tsx";
 
 const root = path.join(import.meta.dirname, "..");
 const production = process.argv.includes("--production");
@@ -63,11 +63,17 @@ fs.writeFileSync(DATA, `${JSON.stringify(profile, null, 2)}\n`);
 // Start from an empty folder, so graphs that no longer exist don't stay behind.
 fs.rmSync(ASSETS, { recursive: true, force: true });
 fs.mkdirSync(ASSETS, { recursive: true });
-for (const { name, kind, title } of CHARTS)
+for (const { name, kind, title } of CHARTS) {
   fs.writeFileSync(
     path.join(ASSETS, `${name}.svg`),
     renderBreakdown(title, profile[kind], config.featured),
   );
+  if (restOf(profile[kind], config, kind).length > 0)
+    fs.writeFileSync(
+      path.join(ASSETS, `${name}-more.svg`),
+      renderMore(title, profile[kind], config.featured, config.top[kind]),
+    );
+}
 fs.writeFileSync(README, readme);
 console.info(`Wrote ${path.relative(root, DATA)}, ${path.relative(root, ASSETS)}/*.svg and ${path.relative(root, README)}.`);
 if (production) saveCache(CACHE);
