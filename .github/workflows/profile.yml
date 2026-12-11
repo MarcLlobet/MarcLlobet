@@ -1,8 +1,8 @@
 name: Profile data
 
 # Once a month, and whenever it is run by hand (Actions → Profile data → Run
-# workflow), reads my public repositories and rewrites data/profile.json and
-# the README's profile section, then commits them. Nothing else starts it.
+# workflow), reads my public repositories and rewrites data/profile.json, the
+# SVG graphs in assets/ and README.md (built from src/readme.template.md), then commits them. Nothing else starts it.
 # docs/github-profile.md says what it counts and why.
 on:
   schedule:
@@ -31,7 +31,8 @@ jobs:
 
       - name: Commit what changed
         run: |
-          git add README.md data/profile.json
+          # README.md is gitignored: it is this job's output, so it is added by force.
+          git add -f README.md data/profile.json assets
           if git diff --cached --quiet; then
             echo "Nothing changed."
             exit 0

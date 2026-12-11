@@ -1,23 +1,43 @@
-// Reading the repositories from GitHub's REST API. Public data only: in the
-// workflow it uses the job's GITHUB_TOKEN for its higher rate limit, and runs
-// without a token locally (60 requests an hour, enough for a few dozen repositories).
+// Reading the repositories from GitHub's REST API. Public data only, but a
+// token raises the rate limit from 60 requests an hour to 5,000: the workflow
+// passes the job's GITHUB_TOKEN, and locally the GitHub CLI's login is used.
+import { execFileSync } from "node:child_process";
 import process from "node:process";
 import type { Repository } from "./profile.ts";
 
 const API = "https://api.github.com";
 
-const headers = (accept = "application/vnd.github+json"): Record<string, string> => ({
-  accept,
-  "x-github-api-version": "2022-11-28",
-  ...(process.env.GITHUB_TOKEN
-    ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` }
-    : {}),
-});
+/** GITHUB_TOKEN, else the token of `gh auth login`, else none. */
+export const findToken = (): string | undefined => {
+  if (process.env.GITHUB_TOKEN) return process.env.GITHUB_TOKEN;
+  try {
+    return execFileSync("gh", ["auth", "token"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim() || undefined;
+  } catch {
+    return undefined; // no GitHub CLI, or not logged in
+  }
+};
+
+let token: string | undefined | null = null;
+const headers = (accept = "application/vnd.github+json"): Record<string, string> => {
+  token = token === null ? findToken() : token;
+  return {
+    accept,
+    "x-github-api-version": "2022-11-28",
+    ...(token ? { authorization: `Bearer ${token}` } : {}),
+  };
+};
 
 const get = async (url: string, accept?: string): Promise<Response> => {
   const response = await fetch(url, { headers: headers(accept) });
-  if (!response.ok && response.status !== 404)
-    throw new Error(`GitHub answered ${response.status} for ${url}: ${await response.text()}`);
+  if (!response.ok && response.status !== 404) {
+    const limited = response.headers.get("x-ratelimit-remaining") === "0";
+    const hint = limited
+      ? token
+        ? " The rate limit is used up; it resets at the time in x-ratelimit-reset."
+        : " The rate limit is used up. Set GITHUB_TOKEN or run `gh auth login` for 5,000 requests an hour instead of 60, or use `--mock`."
+      : "";
+    throw new Error(`GitHub answered ${response.status} for ${url}.${hint} ${await response.text()}`);
+  }
   return response;
 };
 

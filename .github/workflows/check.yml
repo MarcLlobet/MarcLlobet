@@ -13,12 +13,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
-      - run: npm install --no-audit --no-fund
-      - run: npm run tscheck
-      - run: npm test
-      - run: npm run preview
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm tscheck
+      - run: pnpm lint
+      - uses: MarcLlobet/ts-only@v2
+      - run: pnpm test
+      - run: pnpm build --dry-run
         env:
           GITHUB_TOKEN: ${{ github.token }}

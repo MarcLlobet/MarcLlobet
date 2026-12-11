@@ -7,13 +7,21 @@
     "node": ">=24"
   },
   "scripts": {
-    "generate": "node src/main.ts",
-    "preview": "node src/main.ts --dry-run",
+    "build": "node src/main.ts",
     "test": "node --test test/*.test.ts",
-    "tscheck": "tsc"
+    "tscheck": "tsc",
+    "lint": "eslint .",
+    "ts-only": "ts-only"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/node": "^24.0.0",
-    "typescript": "^5.9.0"
-  }
+    "eslint": "^10.16.0",
+    "jiti": "^2.7.0",
+    "msw": "^3.0.10",
+    "ts-only": "^2.4.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.75.0"
+  },
+  "packageManager": "pnpm@12.21.0"
 }

@@ -1,18 +1,28 @@
-// Reads my repositories from GitHub, writes data/profile.json and the README's
-// profile section. `--dry-run` prints the section and writes nothing.
+// Reads my repositories from GitHub, writes data/profile.json, the graphs in
+// assets/ and README.md, which is this program's output (it is gitignored, and
+// built from src/readme.template.md). `--dry-run` prints the section and
+// writes nothing. `--mock` answers GitHub's API from src/mocks instead (msw),
+// and writes into .dev/ so the real files stay as they are.
 //
-//   node src/main.ts [--dry-run]
+//   pnpm build [--dry-run] [--mock]
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { config } from "./config.ts";
 import { listRepositories, readRepository } from "./github.ts";
 import { buildProfile, isCounted, yearsBefore } from "./profile.ts";
-import { renderSection, replaceSection } from "./readme.ts";
+import { renderChart } from "./charts.ts";
+import { CHARTS, renderSection, replaceSection } from "./readme.ts";
 
 const root = path.join(import.meta.dirname, "..");
-const DATA = path.join(root, "data", "profile.json");
-const README = path.join(root, "README.md");
+const mock = process.argv.includes("--mock");
+if (mock) (await import("./mocks/server.ts")).startMocks();
+
+const out = mock ? path.join(root, ".dev") : root;
+const DATA = path.join(out, "data", "profile.json");
+const README = path.join(out, "README.md");
+const TEMPLATE = path.join(import.meta.dirname, "readme.template.md");
+const ASSETS = path.join(out, "assets");
 
 const now = new Date();
 const since = yearsBefore(now, config.activeYears);
@@ -36,6 +46,12 @@ console.info(section);
 if (!process.argv.includes("--dry-run")) {
   fs.mkdirSync(path.dirname(DATA), { recursive: true });
   fs.writeFileSync(DATA, `${JSON.stringify(profile, null, 2)}\n`);
-  fs.writeFileSync(README, replaceSection(fs.readFileSync(README, "utf8"), section));
-  console.info(`Wrote ${path.relative(root, DATA)} and ${path.relative(root, README)}.`);
+  fs.mkdirSync(ASSETS, { recursive: true });
+  for (const { file, kind, title } of CHARTS)
+    fs.writeFileSync(path.join(ASSETS, file), renderChart(title, profile[kind], config.top[kind]));
+  fs.writeFileSync(
+    README,
+    replaceSection(fs.readFileSync(TEMPLATE, "utf8"), section),
+  );
+  console.info(`Wrote ${path.relative(root, DATA)}, ${path.relative(root, ASSETS)}/*.svg and ${path.relative(root, README)}.`);
 }
