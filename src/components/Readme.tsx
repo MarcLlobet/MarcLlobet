@@ -1,78 +1,63 @@
 // The README, as HTML (GitHub renders it in a .md file): the graph of each kind
-// (assets/*.svg, drawn by Breakdown.tsx) with its top few, and under a
-// "More" the rest of each list as text. Each block is rendered on its own, so
+// (assets/*.svg, drawn by Breakdown.tsx) with its top few, and under a "More"
+// the rest of each list drawn the same way. Each block is rendered on its own, so
 // the file has one block per line.
-import { Fragment } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { Profile, Usage } from "../profile.ts";
-import { percent } from "./Breakdown.tsx";
+import { percent, WIDTH } from "./Breakdown.tsx";
 
 type Settings = {
   featured: number;
   top: { languages: number; technologies: number; packages: number };
 };
 
-/** The graphs: each is written as assets/<name>-light.svg and assets/<name>-dark.svg. */
+/** The graphs, each written as assets/<name>.svg. */
 export const CHARTS = [
   { name: "languages", kind: "languages", title: "Languages" },
   { name: "technologies", kind: "technologies", title: "Technologies" },
   { name: "packages", kind: "packages", title: "Most used packages" },
 ] as const;
 
-export const THEMES = ["light", "dark"] as const;
-
 const total = (items: Usage[]): number =>
   items.reduce((sum, item) => sum + item.repositories.length, 0);
 
+/** The items a graph leaves out, from the featured ones to the top of the list. */
+export const restOf = (items: Usage[], settings: Settings, kind: keyof Settings["top"]): Usage[] =>
+  items.slice(settings.featured, settings.top[kind]);
+
+// Side by side, as sidebars are, where the page is wide enough; below each other where not.
+// `lazy` stops React 19 from adding a <link rel="preload"> for each image.
 const Images = ({ profile }: { profile: Profile }) => (
   <p>
     {CHARTS.filter(({ kind }) => profile[kind].length > 0).map(({ name, title }) => (
-      <Fragment key={name}>
-        {/* GitHub shows the image whose suffix matches the theme chosen on GitHub, and hides the other.
-            `lazy` stops React 19 from adding a <link rel="preload"> for each image. */}
-        {THEMES.map((theme) => (
-          <img
-            key={theme}
-            src={`assets/${name}-${theme}.svg#gh-${theme}-mode-only`}
-            alt={title}
-            width={480}
-            loading="lazy"
-          />
-        ))}
-        <br />
-      </Fragment>
+      <img key={name} src={`assets/${name}.svg`} alt={title} width={WIDTH} loading="lazy" />
     ))}
   </p>
 );
 
-const Items = ({ items, all, code }: { items: Usage[]; all: Usage[]; code: boolean }) =>
-  items.map(({ name, repositories }, index) => (
-    <Fragment key={name}>
-      {index > 0 && " · "}
-      {code ? <code>{name}</code> : name} {percent(repositories.length, total(all))}
-    </Fragment>
-  ));
+const describe = (title: string, items: Usage[], all: Usage[]): string =>
+  `${title}, continued: ${items.map(({ name, repositories }) => `${name} ${percent(repositories.length, total(all))}`).join(", ")}`;
 
-/** What the graphs leave out: each kind from its first non-featured item to the top. */
+/** What the graphs leave out, drawn like them (assets/<name>-more.svg), in a details. */
 const More = ({ profile, settings }: { profile: Profile; settings: Settings }) => {
-  const lines = [
-    { label: "Languages", all: profile.languages, top: settings.top.languages, code: false },
-    { label: "Technologies", all: profile.technologies, top: settings.top.technologies, code: false },
-    { label: "Most used packages", all: profile.packages, top: settings.top.packages, code: true },
-  ]
-    .map((line) => ({ ...line, items: line.all.slice(settings.featured, line.top) }))
-    .filter(({ items }) => items.length > 0);
-  if (lines.length === 0) return null;
+  const rest = CHARTS.map((chart) => ({ ...chart, items: restOf(profile[chart.kind], settings, chart.kind) })).filter(
+    ({ items }) => items.length > 0,
+  );
+  if (rest.length === 0) return null;
   return (
     <details>
       <summary>More</summary>
-      <ul>
-        {lines.map(({ label, items, all, code }) => (
-          <li key={label}>
-            <b>{label}:</b> <Items items={items} all={all} code={code} />
-          </li>
+      <p>
+        {rest.map(({ name, title, items, kind }) => (
+          <img
+            key={name}
+            src={`assets/${name}-more.svg`}
+            alt={describe(title, items, profile[kind])}
+            width={WIDTH}
+            loading="lazy"
+          />
         ))}
-      </ul>
+      </p>
     </details>
   );
 };

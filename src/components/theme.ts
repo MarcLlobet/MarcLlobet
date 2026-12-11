@@ -67,6 +67,3 @@ const languages = linguist as unknown as Record<string, { color?: string } | und
 /** The color GitHub gives a language, if it has one. */
 export const languageColor = (name: string): string | undefined => languages[name]?.color;
 
-/** A language's own color; anything else takes the next one of the theme's palette. */
-export const colorOf = (name: string, index: number, colors: Colors): string =>
-  languageColor(name) ?? colors.palette[index % colors.palette.length] ?? colors.other;

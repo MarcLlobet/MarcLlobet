@@ -23,15 +23,12 @@ const profile: Profile = {
   ],
 };
 
-test("the README is HTML: the graphs, the rest of each list as shares under More, and a footer; empty kinds are left out", () => {
+test("the README is HTML: the graphs, and the rest of each list as graphs too under More, then a footer; empty kinds are left out", () => {
   assert.equal(
     renderReadme(profile, { featured: 1, top: { languages: 6, technologies: 10, packages: 2 } }),
     [
-      '<p><img src="assets/languages-light.svg#gh-light-mode-only" alt="Languages" width="480" loading="lazy"/><img src="assets/languages-dark.svg#gh-dark-mode-only" alt="Languages" width="480" loading="lazy"/><br/><img src="assets/packages-light.svg#gh-light-mode-only" alt="Most used packages" width="480" loading="lazy"/><img src="assets/packages-dark.svg#gh-dark-mode-only" alt="Most used packages" width="480" loading="lazy"/><br/></p>',
-      "<details><summary>More</summary><ul>" +
-        "<li><b>Languages:</b> CSS 33.3%</li>" +
-        "<li><b>Most used packages:</b> <code>react</code> 25.0%</li>" +
-        "</ul></details>",
+      '<p><img src="assets/languages.svg" alt="Languages" width="272" loading="lazy"/><img src="assets/packages.svg" alt="Most used packages" width="272" loading="lazy"/></p>',
+      '<details><summary>More</summary><p><img src="assets/languages-more.svg" alt="Languages, continued: CSS 33.3%" width="272" loading="lazy"/><img src="assets/packages-more.svg" alt="Most used packages, continued: react 25.0%" width="272" loading="lazy"/></p></details>',
       "<p><sub>Shares of what my 2 public repositories use, each counted once per repository, changed since 2023-12-11. Updated 2026-12-11.</sub></p>",
       "",
     ].join("\n"),

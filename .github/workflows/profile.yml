@@ -1,13 +1,18 @@
 name: Profile data
 
-# Every day, and whenever it is run by hand (Actions → Profile data → Run
-# workflow), reads my public repositories and rewrites data/profile.json, the
-# SVG graphs in assets/ and README.md, then commits them. Nothing else starts it.
+# Every day, whenever something is merged into main, and whenever it is run by
+# hand (Actions → Profile data → Run workflow), reads my public repositories and
+# rewrites data/profile.json, the SVG graphs in assets/ and README.md, then
+# commits them. The commit it makes doesn't start it again: pushes made with
+# the job's own token never start workflows.
 # docs/github-profile.md says what it counts and why.
 on:
   schedule:
     # Every day at 06:23 UTC: with nothing new it costs one request.
     - cron: "23 6 * * *"
+  # A merge is a push to main: the code that draws the output may have changed.
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -33,8 +38,11 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: .cache
-          key: github-${{ github.run_id }}
-          restore-keys: github-
+          # Keyed by the code too: after a change to src/ or the dependencies,
+          # no old cache is restored, so the output is rebuilt even if GitHub
+          # has nothing new. The scheduled runs reuse the latest cache of the same code.
+          key: github-${{ hashFiles('src/**', 'pnpm-lock.yaml') }}-${{ github.run_id }}
+          restore-keys: github-${{ hashFiles('src/**', 'pnpm-lock.yaml') }}-
 
       - run: pnpm build:production
         env:
