@@ -51,6 +51,7 @@ export const config = {
     webpack: "webpack",
     esbuild: "esbuild",
     vitest: "Vitest",
+    "@vitest/*": "Vitest",
     jest: "Jest",
     "@playwright/test": "Playwright",
     playwright: "Playwright",
