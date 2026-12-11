@@ -1,13 +1,16 @@
-// The README, as HTML (GitHub renders it in a .md file): the intro, a graph per
-// kind (assets/*.svg), and the same numbers as text for readers without images.
-// Each block is rendered on its own, so the file has one block per line.
+// The README, as HTML (GitHub renders it in a .md file): the graph of each kind
+// (assets/*.svg, drawn by Breakdown.tsx) with its top few, and under a
+// "More" the rest of each list as text. Each block is rendered on its own, so
+// the file has one block per line.
 import { Fragment } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { Profile, Usage } from "../profile.ts";
+import { percent } from "./Breakdown.tsx";
 
-export const INTRO = "typescript is my type of script:)";
-
-type Top = { languages: number; technologies: number; packages: number };
+type Settings = {
+  featured: number;
+  top: { languages: number; technologies: number; packages: number };
+};
 
 /** The graphs' file names, each with the heading its image is described by. */
 export const CHARTS = [
@@ -16,36 +19,46 @@ export const CHARTS = [
   { file: "packages.svg", kind: "packages", title: "Most used packages" },
 ] as const;
 
-const Items = ({ items, top, code }: { items: Usage[]; top: number; code?: boolean }) =>
-  items.slice(0, top).map(({ name, repositories }, index) => (
-    <Fragment key={name}>
-      {index > 0 && " · "}
-      {code ? <code>{name}</code> : name} ({repositories.length})
-    </Fragment>
-  ));
+const total = (items: Usage[]): number =>
+  items.reduce((sum, item) => sum + item.repositories.length, 0);
 
 const Images = ({ profile }: { profile: Profile }) => (
   <p>
     {CHARTS.filter(({ kind }) => profile[kind].length > 0).map(({ file, title }) => (
       // `lazy` also stops React 19 from adding a <link rel="preload"> for each image.
-      <img key={file} src={`assets/${file}`} alt={title} width={480} loading="lazy" />
+      <Fragment key={file}>
+        <img src={`assets/${file}`} alt={title} width={480} loading="lazy" />
+        <br />
+      </Fragment>
     ))}
   </p>
 );
 
-const AsText = ({ profile, top }: { profile: Profile; top: Top }) => {
+const Items = ({ items, all, code }: { items: Usage[]; all: Usage[]; code: boolean }) =>
+  items.map(({ name, repositories }, index) => (
+    <Fragment key={name}>
+      {index > 0 && " · "}
+      {code ? <code>{name}</code> : name} {percent(repositories.length, total(all))}
+    </Fragment>
+  ));
+
+/** What the graphs leave out: each kind from its first non-featured item to the top. */
+const More = ({ profile, settings }: { profile: Profile; settings: Settings }) => {
   const lines = [
-    { label: "Languages", items: profile.languages, top: top.languages, code: false },
-    { label: "Technologies", items: profile.technologies, top: top.technologies, code: false },
-    { label: "Most used packages", items: profile.packages, top: top.packages, code: true },
-  ].filter(({ items }) => items.length > 0);
+    { label: "Languages", all: profile.languages, top: settings.top.languages, code: false },
+    { label: "Technologies", all: profile.technologies, top: settings.top.technologies, code: false },
+    { label: "Most used packages", all: profile.packages, top: settings.top.packages, code: true },
+  ]
+    .map((line) => ({ ...line, items: line.all.slice(settings.featured, line.top) }))
+    .filter(({ items }) => items.length > 0);
+  if (lines.length === 0) return null;
   return (
     <details>
-      <summary>As text</summary>
+      <summary>More</summary>
       <ul>
-        {lines.map(({ label, items, top: shown, code }) => (
+        {lines.map(({ label, items, all, code }) => (
           <li key={label}>
-            <b>{label}:</b> <Items items={items} top={shown} code={code} />
+            <b>{label}:</b> <Items items={items} all={all} code={code} />
           </li>
         ))}
       </ul>
@@ -58,20 +71,21 @@ const Footer = ({ profile }: { profile: Profile }) => {
   return (
     <p>
       <sub>
-        How many of my {count} public {count === 1 ? "repository uses" : "repositories use"} each,
-        counting those changed since {profile.activeSince}. Updated {profile.generatedAt.slice(0, 10)}.
+        Shares of what my {count} public {count === 1 ? "repository uses" : "repositories use"}, each
+        counted once per repository, changed since {profile.activeSince}. Updated{" "}
+        {profile.generatedAt.slice(0, 10)}.
       </sub>
     </p>
   );
 };
 
 /** The README: one rendered block per line. A kind with nothing to show is left out. */
-export const renderReadme = (profile: Profile, top: Top): string =>
+export const renderReadme = (profile: Profile, settings: Settings): string =>
   [
-    <p key="intro">{INTRO}</p>,
     <Images key="images" profile={profile} />,
-    <AsText key="text" profile={profile} top={top} />,
+    <More key="more" profile={profile} settings={settings} />,
     <Footer key="footer" profile={profile} />,
   ]
     .map((block) => renderToStaticMarkup(block))
+    .filter(Boolean)
     .join("\n") + "\n";

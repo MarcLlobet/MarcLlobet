@@ -12,7 +12,7 @@ import process from "node:process";
 import { config } from "./config.ts";
 import { freshResponses, listRepositories, loadCache, readRepository, saveCache } from "./github.ts";
 import { buildProfile, isCounted, yearsBefore, type Profile } from "./profile.ts";
-import { renderChart } from "./components/BarChart.tsx";
+import { renderBreakdown } from "./components/Breakdown.tsx";
 import { CHARTS, renderReadme } from "./components/Readme.tsx";
 
 const root = path.join(import.meta.dirname, "..");
@@ -51,7 +51,7 @@ const profile =
   previous && JSON.stringify({ ...previous, generatedAt: "" }) === JSON.stringify({ ...built, generatedAt: "" })
     ? previous
     : built;
-const readme = renderReadme(profile, config.top);
+const readme = renderReadme(profile, config);
 
 console.info(
   `${listed.length} public repositories, ${profile.repositories.length} counted (not forks or archived, changed since ${profile.activeSince}).`,
@@ -62,7 +62,7 @@ fs.mkdirSync(path.dirname(DATA), { recursive: true });
 fs.writeFileSync(DATA, `${JSON.stringify(profile, null, 2)}\n`);
 fs.mkdirSync(ASSETS, { recursive: true });
 for (const { file, kind, title } of CHARTS)
-  fs.writeFileSync(path.join(ASSETS, file), renderChart(title, profile[kind], config.top[kind]));
+  fs.writeFileSync(path.join(ASSETS, file), renderBreakdown(title, profile[kind], config.featured));
 fs.writeFileSync(README, readme);
 console.info(`Wrote ${path.relative(root, DATA)}, ${path.relative(root, ASSETS)}/*.svg and ${path.relative(root, README)}.`);
 if (production) saveCache(CACHE);

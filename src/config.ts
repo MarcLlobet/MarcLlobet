@@ -9,7 +9,9 @@ export const config = {
   activeYears: 3,
   /** A language counts in a repository only from this share of its code: a stray script or HTML file doesn't. */
   languageShare: 0.1,
-  /** How many of each the README lists; the JSON keeps them all. */
+  /** How many of each the graphs feature; the rest of a kind is one "Other" segment. */
+  featured: 3,
+  /** How many of each the README lists in all, the featured ones included; the JSON keeps them all. */
   top: { languages: 6, technologies: 10, packages: 10 },
   /**
    * Which packages are a technology, and its name. A package is matched by its
