@@ -5,7 +5,7 @@ import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["node_modules/", "assets/"] },
+  { ignores: ["node_modules/", "assets/", ".cache/"] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
 );

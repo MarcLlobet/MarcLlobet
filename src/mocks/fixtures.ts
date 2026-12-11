@@ -1,7 +1,13 @@
-// What the mocked GitHub API answers in development: a handful of repositories
-// that cover each case the profile has to handle (a fork, an archived one, an
-// old one, one without a package.json, a stray language under 10%).
-// Dates are relative to now, so the old one stays old and the rest stay active.
+// What the mocked GitHub API answers in development. The repositories come from
+// data/profile.json, the last build, so the mocks follow my real data; without
+// that file (a fresh clone), a small made-up sample stands in. Either way, a
+// few hand-written repositories the profile must leave out are added: a fork,
+// an archived one, an old one. They are never counted, so they never reach
+// data/profile.json, which a mock build rewrites. Dates are relative to now.
+import fs from "node:fs";
+import path from "node:path";
+import type { Profile } from "../profile.ts";
+
 const daysAgo = (days: number): string =>
   new Date(Date.now() - days * 86_400_000).toISOString();
 
@@ -17,7 +23,26 @@ type Fixture = {
   packageJson?: object;
 };
 
-export const repositories: Fixture[] = [
+const PROFILE = path.join(import.meta.dirname, "..", "..", "data", "profile.json");
+
+/** The repositories of the last production build, as the API would have returned them. */
+const fromProfile = (profile: Profile): Fixture[] =>
+  profile.repositories.map((repository) => ({
+    name: repository.name,
+    description: repository.description,
+    pushedAt: repository.pushedAt,
+    topics: repository.topics,
+    // The JSON keeps language names, not bytes: equal bytes keep each one above
+    // the share a language needs, and their order.
+    languages: Object.fromEntries(repository.languages.map((language) => [language, 10_000])),
+    // No packages means no package.json, as GitHub answers a repository without one.
+    packageJson: repository.packages.length
+      ? { dependencies: Object.fromEntries(repository.packages.map((name) => [name, "*"])) }
+      : undefined,
+  }));
+
+const sample: Fixture[] = [
+  { name: "notes", description: null, pushedAt: daysAgo(30), languages: { Markdown: 5_000 } },
   {
     name: "portfolio",
     description: "My portfolio",
@@ -55,7 +80,9 @@ export const repositories: Fixture[] = [
     languages: { TypeScript: 18_000, HTML: 3_000, Python: 1_000 },
     packageJson: { dependencies: { d3: "^7", svgo: "^4", zod: "^4" }, devDependencies: { vite: "^7", vitest: "^4" } },
   },
-  { name: "notes", description: null, pushedAt: daysAgo(30), languages: { Markdown: 5_000 } },
+];
+
+const edgeCases: Fixture[] = [
   {
     name: "old-site",
     description: "Not touched in years",
@@ -67,3 +94,9 @@ export const repositories: Fixture[] = [
   { name: "archived-app", description: "Done", pushedAt: daysAgo(100), archived: true, languages: { TypeScript: 10_000 } },
   { name: "MarcLlobet", description: "This profile", pushedAt: daysAgo(1), languages: { TypeScript: 9_000 } },
 ];
+
+const real = fs.existsSync(PROFILE)
+  ? fromProfile(JSON.parse(fs.readFileSync(PROFILE, "utf8")) as Profile)
+  : [];
+
+export const repositories: Fixture[] = [...(real.length ? real : sample), ...edgeCases];

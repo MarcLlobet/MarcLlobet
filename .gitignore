@@ -1,5 +1,7 @@
 node_modules/
-.dev/
 
-README.md# The program's output, built from src/readme.template.md
+# The program's output; the workflow commits it by force
 README.md
+data/
+assets/
+.cache/

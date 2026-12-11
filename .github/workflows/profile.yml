@@ -1,13 +1,13 @@
 name: Profile data
 
-# Once a month, and whenever it is run by hand (Actions → Profile data → Run
+# Every day, and whenever it is run by hand (Actions → Profile data → Run
 # workflow), reads my public repositories and rewrites data/profile.json, the
-# SVG graphs in assets/ and README.md (built from src/readme.template.md), then commits them. Nothing else starts it.
+# SVG graphs in assets/ and README.md, then commits them. Nothing else starts it.
 # docs/github-profile.md says what it counts and why.
 on:
   schedule:
-    # The 1st of each month, at 06:23 UTC.
-    - cron: "23 6 1 * *"
+    # Every day at 06:23 UTC: with nothing new it costs one request.
+    - cron: "23 6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -20,18 +20,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
 
-      # Node.js runs the TypeScript directly, and it needs no dependencies.
-      - run: node src/main.ts
+      # GitHub's ETags from the last run: with nothing new, GitHub answers 304
+      # (no rate limit used) and the build stops after one request. A cache is
+      # never overwritten, so each run saves a new one and restores the latest.
+      - uses: actions/cache@v4
+        with:
+          path: .cache
+          key: github-${{ github.run_id }}
+          restore-keys: github-
+
+      - run: pnpm build:production
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
       - name: Commit what changed
         run: |
-          # README.md is gitignored: it is this job's output, so it is added by force.
+          # These are gitignored: they are this job's output, so they are added by force.
           git add -f README.md data/profile.json assets
           if git diff --cached --quiet; then
             echo "Nothing changed."
