@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="272" height="92" viewBox="0 0 272 92" role="img" aria-label="Languages"><title>Languages</title><style>
+  :root { --text: #1f2328; --muted: #59636e; --other: #59636e; --color-0: #006edb; --color-1: #894ceb; --color-2: #b8500f; --color-3: #2c8141; --color-4: #ce2c85; --color-5: #127e81; }
+  @media (prefers-color-scheme: dark) { :root { --text: #f0f6fc; --muted: #9198a1; --other: #656c76; --color-0: #005bd1; --color-1: #7730e8; --color-2: #984b10; --color-3: #2f6f37; --color-4: #ac2f74; --color-5: #106c70; } }
+  text { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; fill: var(--text); }
+  .title { font-size: 16px; }
+  .share { font-weight: 400; fill: var(--muted); }
+  .c0 { fill: var(--color-0); }
+  .c1 { fill: var(--color-1); }
+  .c2 { fill: var(--color-2); }
+  .c3 { fill: var(--color-3); }
+  .c4 { fill: var(--color-4); }
+  .c5 { fill: var(--color-5); }
+  .other { fill: var(--other); }
+</style><text x="0" y="17" class="title">Languages</text><clipPath id="track"><rect x="0" y="32" width="256" height="8" rx="4"></rect></clipPath><g clip-path="url(#track)"><rect x="0" y="32" width="102.29629629629629" height="8" fill="#3178c6"></rect><rect x="104.29629629629629" y="32" width="54.888888888888886" height="8" fill="#e34c26"></rect><rect x="161.18518518518516" y="32" width="35.925925925925924" height="8" fill="#663399"></rect><rect x="199.1111111111111" y="32" width="54.888888888888886" height="8" class="other"></rect></g><g><circle cx="4" cy="58" r="4" fill="#3178c6"></circle><text x="16" y="62">TypeScript<tspan class="share" dx="4">40.7%</tspan></text></g><g><circle cx="142" cy="58" r="4" fill="#e34c26"></circle><text x="154" y="62">HTML<tspan class="share" dx="4">22.2%</tspan></text></g><g><circle cx="4" cy="78" r="4" fill="#663399"></circle><text x="16" y="82">CSS<tspan class="share" dx="4">14.8%</tspan></text></g><g><circle cx="93" cy="78" r="4" class="other"></circle><text x="105" y="82">Other<tspan class="share" dx="4">22.2%</tspan></text></g></svg>

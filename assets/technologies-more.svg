@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="272" height="136" viewBox="0 0 272 136" role="img" aria-label="Technologies"><title>Technologies</title><style>
+  :root { --text: #1f2328; --muted: #59636e; --other: #59636e; --color-0: #006edb; --color-1: #894ceb; --color-2: #b8500f; --color-3: #2c8141; --color-4: #ce2c85; --color-5: #127e81; }
+  @media (prefers-color-scheme: dark) { :root { --text: #f0f6fc; --muted: #9198a1; --other: #656c76; --color-0: #005bd1; --color-1: #7730e8; --color-2: #984b10; --color-3: #2f6f37; --color-4: #ac2f74; --color-5: #106c70; } }
+  text { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; fill: var(--text); }
+  .title { font-size: 16px; }
+  .share { font-weight: 400; fill: var(--muted); }
+  .c0 { fill: var(--color-0); }
+  .c1 { fill: var(--color-1); }
+  .c2 { fill: var(--color-2); }
+  .c3 { fill: var(--color-3); }
+  .c4 { fill: var(--color-4); }
+  .c5 { fill: var(--color-5); }
+  .other { fill: var(--other); }
+</style><text x="0" y="17" class="title">Technologies</text><g><circle cx="4" cy="42" r="4" class="c3"></circle><text x="16" y="46">Testing Library<tspan class="share" dx="4">11.1%</tspan></text></g><g><circle cx="4" cy="62" r="4" class="c4"></circle><text x="16" y="66">Playwright<tspan class="share" dx="4">7.9%</tspan></text></g><g><circle cx="135.6" cy="62" r="4" class="c5"></circle><text x="147.6" y="66">Next.js<tspan class="share" dx="4">6.3%</tspan></text></g><g><circle cx="4" cy="82" r="4" class="c0"></circle><text x="16" y="86">styled-components<tspan class="share" dx="4">4.8%</tspan></text></g><g><circle cx="4" cy="102" r="4" class="c1"></circle><text x="16" y="106">Emotion<tspan class="share" dx="4">3.2%</tspan></text></g><g><circle cx="114.6" cy="102" r="4" class="c2"></circle><text x="126.6" y="106">Jest<tspan class="share" dx="4">3.2%</tspan></text></g><g><circle cx="4" cy="122" r="4" class="c3"></circle><text x="16" y="126">Redux<tspan class="share" dx="4">3.2%</tspan></text></g></svg>
