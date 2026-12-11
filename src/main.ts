@@ -13,7 +13,7 @@ import { config } from "./config.ts";
 import { freshResponses, listRepositories, loadCache, readRepository, saveCache } from "./github.ts";
 import { buildProfile, isCounted, yearsBefore, type Profile } from "./profile.ts";
 import { renderBreakdown } from "./components/Breakdown.tsx";
-import { CHARTS, renderReadme, THEMES } from "./components/Readme.tsx";
+import { CHARTS, renderReadme } from "./components/Readme.tsx";
 
 const root = path.join(import.meta.dirname, "..");
 const production = process.argv.includes("--production");
@@ -64,11 +64,10 @@ fs.writeFileSync(DATA, `${JSON.stringify(profile, null, 2)}\n`);
 fs.rmSync(ASSETS, { recursive: true, force: true });
 fs.mkdirSync(ASSETS, { recursive: true });
 for (const { name, kind, title } of CHARTS)
-  for (const theme of THEMES)
-    fs.writeFileSync(
-      path.join(ASSETS, `${name}-${theme}.svg`),
-      renderBreakdown(title, profile[kind], config.featured, theme),
-    );
+  fs.writeFileSync(
+    path.join(ASSETS, `${name}.svg`),
+    renderBreakdown(title, profile[kind], config.featured),
+  );
 fs.writeFileSync(README, readme);
 console.info(`Wrote ${path.relative(root, DATA)}, ${path.relative(root, ASSETS)}/*.svg and ${path.relative(root, README)}.`);
 if (production) saveCache(CACHE);

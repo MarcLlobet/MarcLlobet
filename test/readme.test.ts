@@ -27,7 +27,7 @@ test("the README is HTML: the graphs, the rest of each list as shares under More
   assert.equal(
     renderReadme(profile, { featured: 1, top: { languages: 6, technologies: 10, packages: 2 } }),
     [
-      '<p><img src="assets/languages-light.svg#gh-light-mode-only" alt="Languages" width="480" loading="lazy"/><img src="assets/languages-dark.svg#gh-dark-mode-only" alt="Languages" width="480" loading="lazy"/><br/><img src="assets/packages-light.svg#gh-light-mode-only" alt="Most used packages" width="480" loading="lazy"/><img src="assets/packages-dark.svg#gh-dark-mode-only" alt="Most used packages" width="480" loading="lazy"/><br/></p>',
+      '<p><img src="assets/languages.svg" alt="Languages" width="272" loading="lazy"/><img src="assets/packages.svg" alt="Most used packages" width="272" loading="lazy"/></p>',
       "<details><summary>More</summary><ul>" +
         "<li><b>Languages:</b> CSS 33.3%</li>" +
         "<li><b>Most used packages:</b> <code>react</code> 25.0%</li>" +

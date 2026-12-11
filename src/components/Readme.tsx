@@ -5,42 +5,29 @@
 import { Fragment } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { Profile, Usage } from "../profile.ts";
-import { percent } from "./Breakdown.tsx";
+import { percent, WIDTH } from "./Breakdown.tsx";
 
 type Settings = {
   featured: number;
   top: { languages: number; technologies: number; packages: number };
 };
 
-/** The graphs: each is written as assets/<name>-light.svg and assets/<name>-dark.svg. */
+/** The graphs, each written as assets/<name>.svg. */
 export const CHARTS = [
   { name: "languages", kind: "languages", title: "Languages" },
   { name: "technologies", kind: "technologies", title: "Technologies" },
   { name: "packages", kind: "packages", title: "Most used packages" },
 ] as const;
 
-export const THEMES = ["light", "dark"] as const;
-
 const total = (items: Usage[]): number =>
   items.reduce((sum, item) => sum + item.repositories.length, 0);
 
+// Side by side, as sidebars are, where the page is wide enough; below each other where not.
 const Images = ({ profile }: { profile: Profile }) => (
   <p>
     {CHARTS.filter(({ kind }) => profile[kind].length > 0).map(({ name, title }) => (
-      <Fragment key={name}>
-        {/* GitHub shows the image whose suffix matches the theme chosen on GitHub, and hides the other.
-            `lazy` stops React 19 from adding a <link rel="preload"> for each image. */}
-        {THEMES.map((theme) => (
-          <img
-            key={theme}
-            src={`assets/${name}-${theme}.svg#gh-${theme}-mode-only`}
-            alt={title}
-            width={480}
-            loading="lazy"
-          />
-        ))}
-        <br />
-      </Fragment>
+      // `lazy` stops React 19 from adding a <link rel="preload"> for each image.
+      <img key={name} src={`assets/${name}.svg`} alt={title} width={WIDTH} loading="lazy" />
     ))}
   </p>
 );
