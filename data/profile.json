@@ -1,0 +1,1838 @@
+{
+  "generatedAt": "2026-12-11T18:37:38.842Z",
+  "user": "MarcLlobet",
+  "activeSince": "2023-12-11",
+  "repositories": [
+    {
+      "name": "gryphon",
+      "url": "https://github.com/MarcLlobet/gryphon",
+      "description": "Satellite heat data on a map anyone can open — a thermal Earth-observation frontend built with Next.js and React Query, with map layers that load lazily so the interface stays instant, and typed mocks for tests and local development.",
+      "pushedAt": "2026-12-11T18:19:43Z",
+      "topics": [
+        "demo"
+      ],
+      "languages": [
+        "TypeScript"
+      ],
+      "technologies": [
+        "Next.js",
+        "React",
+        "Three.js",
+        "Testing Library",
+        "Vite",
+        "Vitest"
+      ],
+      "packages": [
+        "@hookform/resolvers",
+        "@next/bundle-analyzer",
+        "@tanstack/react-query",
+        "@tanstack/react-query-devtools",
+        "@testing-library/jest-dom",
+        "@testing-library/react",
+        "@testing-library/user-event",
+        "@types/node",
+        "@types/react",
+        "@types/react-dom",
+        "@types/three",
+        "@vitejs/plugin-react",
+        "@vitest/coverage-v8",
+        "babel-plugin-react-compiler",
+        "eslint",
+        "eslint-config-next",
+        "eslint-config-prettier",
+        "husky",
+        "jsdom",
+        "lint-staged",
+        "lucide-react",
+        "maplibre-gl",
+        "msw",
+        "next",
+        "prettier",
+        "react",
+        "react-dom",
+        "react-hook-form",
+        "three",
+        "typescript",
+        "vite",
+        "vitest",
+        "zod"
+      ]
+    },
+    {
+      "name": "MarcLlobet.github.io",
+      "url": "https://github.com/MarcLlobet/MarcLlobet.github.io",
+      "description": "The work speaks for itself — Powered by live data, this portfolio turns my projects into compelling stories and makes the technical and design decisions behind them visible. The impossible triangle reflects my appetite for ambitious challenges and the belief that careful thinking can turn the improbable into something real.",
+      "pushedAt": "2026-12-11T12:30:47Z",
+      "topics": [],
+      "languages": [
+        "TypeScript"
+      ],
+      "technologies": [
+        "Next.js",
+        "React",
+        "styled-components",
+        "Testing Library",
+        "Vite",
+        "Vitest",
+        "Playwright"
+      ],
+      "packages": [
+        "@eslint/js",
+        "@next/bundle-analyzer",
+        "@octokit/graphql",
+        "@octokit/types",
+        "@testing-library/jest-dom",
+        "@testing-library/react",
+        "@testing-library/user-event",
+        "@types/node",
+        "@types/react",
+        "@types/react-dom",
+        "@vitejs/plugin-react",
+        "@vitest/browser-playwright",
+        "@vitest/coverage-v8",
+        "dotenv",
+        "eslint",
+        "eslint-config-next",
+        "eslint-plugin-react-hooks",
+        "globals",
+        "html-validate",
+        "husky",
+        "jest-styled-components",
+        "jiti",
+        "jsdom",
+        "lint-staged",
+        "msw",
+        "next",
+        "playwright",
+        "playwright-extra",
+        "playwright-extra-plugin-stealth",
+        "postcss-styled-syntax",
+        "prettier",
+        "puppeteer-extra-plugin-stealth",
+        "react",
+        "react-dom",
+        "styled-components",
+        "stylelint",
+        "stylelint-config-recommended",
+        "ts-only",
+        "tsx",
+        "typescript",
+        "typescript-eslint",
+        "vite",
+        "vitest"
+      ]
+    },
+    {
+      "name": "ts-only",
+      "url": "https://github.com/MarcLlobet/ts-only",
+      "description": "Keep a codebase TypeScript-only — a CLI and GitHub Action that fail when a JavaScript file is committed, tell you how to fix each one and only check the files git tracks.",
+      "pushedAt": "2026-12-11T11:34:10Z",
+      "topics": [
+        "ci",
+        "cli",
+        "demo",
+        "developer-tools",
+        "github-action",
+        "github-actions",
+        "javascript",
+        "lint",
+        "linter",
+        "migration",
+        "monorepo",
+        "typescript"
+      ],
+      "languages": [
+        "TypeScript",
+        "CSS"
+      ],
+      "technologies": [],
+      "packages": [
+        "@eslint/js",
+        "@types/node",
+        "ajv",
+        "eslint",
+        "eslint-config-prettier",
+        "eslint-plugin-functional",
+        "eslint-plugin-sonarjs",
+        "husky",
+        "jiti",
+        "markdown-it",
+        "prettier",
+        "shiki",
+        "typescript",
+        "typescript-eslint",
+        "yaml"
+      ]
+    },
+    {
+      "name": "pis-stop",
+      "url": "https://github.com/MarcLlobet/pis-stop",
+      "description": null,
+      "pushedAt": "2026-12-07T16:13:53Z",
+      "topics": [],
+      "languages": [
+        "TypeScript"
+      ],
+      "technologies": [
+        "React",
+        "Testing Library",
+        "Vite",
+        "Vitest",
+        "Tailwind CSS"
+      ],
+      "packages": [
+        "@eslint/js",
+        "@tailwindcss/vite",
+        "@testing-library/jest-dom",
+        "@testing-library/react",
+        "@testing-library/user-event",
+        "@types/leaflet",
+        "@types/node",
+        "@types/qrcode",
+        "@types/react",
+        "@types/react-dom",
+        "@untitledui/icons",
+        "@vitejs/plugin-react",
+        "@vitest/coverage-v8",
+        "ably",
+        "eslint",
+        "eslint-config-prettier",
+        "eslint-plugin-functional",
+        "eslint-plugin-jsx-a11y",
+        "eslint-plugin-react-hooks",
+        "eslint-plugin-simple-import-sort",
+        "globals",
+        "jiti",
+        "jsdom",
+        "leaflet",
+        "prettier",
+        "protomaps-leaflet",
+        "qrcode",
+        "react",
+        "react-aria-components",
+        "react-dom",
+        "react-leaflet",
+        "tailwind-merge",
+        "tailwindcss",
+        "tailwindcss-animate",
+        "tailwindcss-react-aria-components",
+        "ts-only",
+        "tsx",
+        "typescript",
+        "typescript-eslint",
+        "vite",
+        "vitest"
+      ]
+    },
+    {
+      "name": "wordle-app",
+      "url": "https://github.com/MarcLlobet/wordle-app",
+      "description": "Endless Wordle with a coach — play as many rounds as you like, pick the word length and get the strongest next guess, scored by how often each letter appears overall and in each position.",
+      "pushedAt": "2026-12-03T23:41:44Z",
+      "topics": [
+        "demo"
+      ],
+      "languages": [
+        "TypeScript"
+      ],
+      "technologies": [
+        "React",
+        "Vite",
+        "Vitest",
+        "Express"
+      ],
+      "packages": [
+        "@eslint/js",
+        "@types/cors",
+        "@types/express",
+        "@types/node",
+        "@types/react",
+        "@types/react-dom",
+        "@types/supertest",
+        "@vitejs/plugin-react",
+        "@vitest/coverage-v8",
+        "cors",
+        "eslint",
+        "eslint-plugin-react-hooks",
+        "eslint-plugin-react-refresh",
+        "express",
+        "glob",
+        "husky",
+        "jiti",
+        "nodemon",
+        "prettier",
+        "react",
+        "react-dom",
+        "supertest",
+        "tsx",
+        "typescript",
+        "typescript-eslint",
+        "vite",
+        "vitest"
+      ]
+    },
+    {
+      "name": "migma",
+      "url": "https://github.com/MarcLlobet/migma",
+      "description": null,
+      "pushedAt": "2026-12-03T23:41:30Z",
+      "topics": [],
+      "languages": [
+        "HTML",
+        "CSS"
+      ],
+      "technologies": [
+        "Next.js",
+        "React"
+      ],
+      "packages": [
+        "@types/node",
+        "@types/react",
+        "@types/react-dom",
+        "next",
+        "react",
+        "react-dom",
+        "typescript"
+      ]
+    },
+    {
+      "name": "mobile-store",
+      "url": "https://github.com/MarcLlobet/mobile-store",
+      "description": "A phone store built to feel effortless — instant search through an O(1) prefix index, colour and storage picking, a cart that survives reloads and smooth page transitions. In English and Spanish, with accessibility checks in CI.",
+      "pushedAt": "2026-12-03T23:41:25Z",
+      "topics": [
+        "demo"
+      ],
+      "languages": [
+        "TypeScript"
+      ],
+      "technologies": [
+        "Next.js",
+        "React",
+        "Playwright",
+        "Storybook",
+        "Testing Library",
+        "Vite",
+        "Vitest"
+      ],
+      "packages": [
+        "@axe-core/playwright",
+        "@playwright/test",
+        "@storybook/addon-a11y",
+        "@storybook/addon-docs",
+        "@storybook/nextjs-vite",
+        "@testing-library/jest-dom",
+        "@testing-library/react",
+        "@testing-library/user-event",
+        "@types/eslint-plugin-jsx-a11y",
+        "@types/node",
+        "@types/react",
+        "@types/react-dom",
+        "@vitejs/plugin-react",
+        "@vitest/coverage-v8",
+        "@vitest/eslint-plugin",
+        "eslint",
+        "eslint-config-next",
+        "eslint-config-prettier",
+        "eslint-import-resolver-typescript",
+        "eslint-plugin-functional",
+        "eslint-plugin-import-x",
+        "eslint-plugin-jest-dom",
+        "eslint-plugin-jsx-a11y",
+        "eslint-plugin-react",
+        "eslint-plugin-sonarjs",
+        "eslint-plugin-storybook",
+        "eslint-plugin-testing-library",
+        "eslint-plugin-unicorn",
+        "husky",
+        "jiti",
+        "jsdom",
+        "lint-staged",
+        "msw",
+        "next",
+        "prettier",
+        "react",
+        "react-dom",
+        "serve",
+        "storybook",
+        "typescript",
+        "typescript-eslint",
+        "vite",
+        "vitest"
+      ]
+    },
+    {
+      "name": "accordion-progress",
+      "url": "https://github.com/MarcLlobet/accordion-progress",
+      "description": "An accordion that shows how far you've come — multi-step content that reveals context at the right moment, so you always know where you are and what comes next.",
+      "pushedAt": "2026-12-03T23:41:22Z",
+      "topics": [
+        "demo"
+      ],
+      "languages": [
+        "TypeScript"
+      ],
+      "technologies": [
+        "React",
+        "styled-components",
+        "Playwright",
+        "Testing Library",
+        "Vite",
+        "Vitest"
+      ],
+      "packages": [
+        "@eslint/js",
+        "@fontsource-variable/source-sans-3",
+        "@playwright/test",
+        "@testing-library/jest-dom",
+        "@testing-library/react",
+        "@types/node",
+        "@types/react",
+        "@types/react-dom",
+        "@vitejs/plugin-react",
+        "@vitest/coverage-v8",
+        "eslint",
+        "eslint-plugin-react-hooks",
+        "eslint-plugin-react-refresh",
+        "extend-expect",
+        "globals",
+        "happy-dom",
+        "html-validate",
+        "husky",
+        "jsdom",
+        "prettier",
+        "react",
+        "react-dom",
+        "styled-components",
+        "typescript",
+        "typescript-eslint",
+        "vite",
+        "vitest"
+      ]
+    },
+    {
+      "name": "gym-grid",
+      "url": "https://github.com/MarcLlobet/gym-grid",
+      "description": "Times-table fluency at a glance — turns raw fluency data into a clear report, so teachers can compare progress across multiplication tables and spot gaps early.",
+      "pushedAt": "2026-01-11T17:19:11Z",
+      "topics": [
+        "demo"
+      ],
+      "languages": [
+        "TypeScript"
+      ],
+      "technologies": [
+        "Emotion",
+        "React",
+        "Vite",
+        "Vitest"
+      ],
+      "packages": [
+        "@emotion/react",
+        "@emotion/styled",
+        "@eslint/js",
+        "@types/jest",
+        "@types/node",
+        "@types/react",
+        "@types/react-dom",
+        "@vitejs/plugin-react",
+        "eslint",
+        "eslint-plugin-react-hooks",
+        "eslint-plugin-react-refresh",
+        "globals",
+        "react",
+        "react-dom",
+        "react-select",
+        "typescript",
+        "typescript-eslint",
+        "vite",
+        "vite-plugin-svgr",
+        "vitest"
+      ]
+    },
+    {
+      "name": "scheduling-ui",
+      "url": "https://github.com/MarcLlobet/scheduling-ui",
+      "description": "Rescheduling without the guesswork — an availability view that makes conflicts obvious and lets you compare options before you commit.",
+      "pushedAt": "2025-12-28T21:13:58Z",
+      "topics": [
+        "demo"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "technologies": [
+        "React",
+        "Redux",
+        "Testing Library"
+      ],
+      "packages": [
+        "@material-ui/core",
+        "@material-ui/icons",
+        "@testing-library/jest-dom",
+        "bootstrap",
+        "cra-template",
+        "enzyme",
+        "enzyme-adapter-react-16",
+        "fontsource-roboto",
+        "jest-fetch-mock",
+        "jest-localstorage-mock",
+        "lodash",
+        "moment",
+        "react",
+        "react-dom",
+        "react-redux",
+        "react-scripts",
+        "react-test-renderer",
+        "redux",
+        "redux-logger",
+        "redux-mock-store",
+        "redux-saga"
+      ]
+    },
+    {
+      "name": "adventofcode",
+      "url": "https://github.com/MarcLlobet/adventofcode",
+      "description": "Advent of Code, solved in TypeScript — each daily puzzle broken into small reasoning steps you can follow and test one by one.",
+      "pushedAt": "2025-12-28T21:04:52Z",
+      "topics": [
+        "demo"
+      ],
+      "languages": [
+        "TypeScript",
+        "HTML"
+      ],
+      "technologies": [
+        "Vite"
+      ],
+      "packages": [
+        "@types/node",
+        "globals",
+        "tsx",
+        "typescript",
+        "typescript-eslint",
+        "vite"
+      ]
+    },
+    {
+      "name": "image-gallery",
+      "url": "https://github.com/MarcLlobet/image-gallery",
+      "description": "An image gallery that never ends — images keep loading as you scroll, with no pages to click through and nothing to reload.",
+      "pushedAt": "2025-12-28T20:52:05Z",
+      "topics": [
+        "demo"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "technologies": [
+        "React",
+        "Redux",
+        "styled-components",
+        "Jest",
+        "webpack"
+      ],
+      "packages": [
+        "@babel/core",
+        "@babel/plugin-transform-runtime",
+        "@babel/preset-env",
+        "@babel/preset-react",
+        "@material-ui/core",
+        "axios",
+        "babel-eslint",
+        "babel-jest",
+        "babel-loader",
+        "babel-plugin-transform-class-properties",
+        "css-loader",
+        "enzyme",
+        "enzyme-adapter-react-16",
+        "eslint",
+        "eslint-config-airbnb",
+        "eslint-config-prettier",
+        "eslint-import-resolver-webpack",
+        "eslint-plugin-import",
+        "eslint-plugin-jsx-a11y",
+        "eslint-plugin-prettier",
+        "eslint-plugin-react",
+        "eslint-plugin-react-hooks",
+        "favicons-webpack-plugin",
+        "file-loader",
+        "html-loader",
+        "html-webpack-plugin",
+        "jest",
+        "jest-fetch-mock",
+        "lato-font",
+        "mini-css-extract-plugin",
+        "node-sass",
+        "optimize-css-assets-webpack-plugin",
+        "path",
+        "postcss-loader",
+        "prettier",
+        "prop-types",
+        "react",
+        "react-bottom-scroll-listener",
+        "react-dom",
+        "react-masonry-component",
+        "react-modal",
+        "react-redux",
+        "react-test-renderer",
+        "redux",
+        "redux-logger",
+        "redux-mock-store",
+        "redux-saga",
+        "sass-loader",
+        "source-map-loader",
+        "style-loader",
+        "styled-components",
+        "styled-system",
+        "stylelint",
+        "stylelint-config-airbnb",
+        "stylelint-config-prettier",
+        "stylelint-order",
+        "stylelint-prettier",
+        "stylelint-scss",
+        "terser-webpack-plugin",
+        "typescript",
+        "url-loader",
+        "webpack",
+        "webpack-cli",
+        "webpack-dev-server"
+      ]
+    },
+    {
+      "name": "scss-helpers",
+      "url": "https://github.com/MarcLlobet/scss-helpers",
+      "description": "Styling rules you write once — a set of SCSS helpers that keeps the same design decisions consistent across projects.",
+      "pushedAt": "2025-12-28T20:27:35Z",
+      "topics": [
+        "demo"
+      ],
+      "languages": [
+        "HTML",
+        "SCSS",
+        "JavaScript"
+      ],
+      "technologies": [],
+      "packages": [
+        "fs",
+        "node-sass",
+        "prettier",
+        "stylelint",
+        "stylelint-config-sass-guidelines",
+        "stylelint-csstree-validator"
+      ]
+    },
+    {
+      "name": "users-by-colors",
+      "url": "https://github.com/MarcLlobet/users-by-colors",
+      "description": "People, sorted by their favourite colours — groups and ranks users by colour preference to reveal patterns a plain list hides.",
+      "pushedAt": "2025-12-26T19:47:32Z",
+      "topics": [
+        "demo"
+      ],
+      "languages": [
+        "TypeScript",
+        "JavaScript",
+        "CSS"
+      ],
+      "technologies": [
+        "Cypress",
+        "Jest",
+        "webpack"
+      ],
+      "packages": [
+        "@babel/core",
+        "@babel/preset-env",
+        "@babel/preset-typescript",
+        "@types/jest",
+        "autoprefixer",
+        "babel-jest",
+        "copy-webpack-plugin",
+        "css-loader",
+        "cypress",
+        "eslint",
+        "eslint-webpack-plugin",
+        "helvatica-neue-lt",
+        "html-webpack-plugin",
+        "jest",
+        "jest-environment-jsdom",
+        "mini-css-extract-plugin",
+        "node-fetch",
+        "postcss",
+        "postcss-loader",
+        "prettier",
+        "style-loader",
+        "svg-inline-loader",
+        "ts-jest",
+        "ts-loader",
+        "ts-node",
+        "typescript",
+        "webpack",
+        "webpack-cli",
+        "webpack-dev-server"
+      ]
+    },
+    {
+      "name": "pet-manager",
+      "url": "https://github.com/MarcLlobet/pet-manager",
+      "description": "Several pet profiles, one calm place — review and edit each pet's details through clear, predictable flows that show how every change fits together.",
+      "pushedAt": "2025-12-26T17:40:45Z",
+      "topics": [
+        "demo"
+      ],
+      "languages": [
+        "HTML"
+      ],
+      "technologies": [
+        "Vite",
+        "React",
+        "Emotion",
+        "Playwright",
+        "Testing Library",
+        "Vitest"
+      ],
+      "packages": [
+        "@emotion/react",
+        "@emotion/styled",
+        "@eslint/js",
+        "@mui/icons-material",
+        "@mui/material",
+        "@mui/utils",
+        "@playwright/test",
+        "@testing-library/dom",
+        "@testing-library/jest-dom",
+        "@testing-library/react",
+        "@types/json-server",
+        "@types/react",
+        "@types/react-dom",
+        "@vitejs/plugin-react",
+        "@vitest/coverage-v8",
+        "cross-env",
+        "eslint",
+        "eslint-config-prettier",
+        "eslint-plugin-prettier",
+        "eslint-plugin-react",
+        "globals",
+        "husky",
+        "jiti",
+        "jsdom",
+        "json-server",
+        "playwright",
+        "prettier",
+        "react",
+        "react-dom",
+        "react-router-dom",
+        "tsx",
+        "typescript",
+        "typescript-eslint",
+        "vite",
+        "vite-plugin-vercel",
+        "vitest"
+      ]
+    },
+    {
+      "name": "vanilla-documents",
+      "url": "https://github.com/MarcLlobet/vanilla-documents",
+      "description": "Live document updates without a framework — updates, notifications and file changes in one real-time flow, built in vanilla TypeScript with a Go backend.",
+      "pushedAt": "2025-12-26T17:30:44Z",
+      "topics": [
+        "demo"
+      ],
+      "languages": [
+        "TypeScript",
+        "CSS"
+      ],
+      "technologies": [
+        "Vitest",
+        "Playwright",
+        "Storybook",
+        "Vite"
+      ],
+      "packages": [
+        "@eslint/js",
+        "@playwright/test",
+        "@storybook/html-vite",
+        "@types/node",
+        "@vitest/coverage-v8",
+        "eslint",
+        "eslint-config-prettier",
+        "husky",
+        "jiti",
+        "jsdom",
+        "playwright",
+        "prettier",
+        "storybook",
+        "typescript",
+        "typescript-eslint",
+        "vite",
+        "vitest"
+      ]
+    },
+    {
+      "name": "semantic-git",
+      "url": "https://github.com/MarcLlobet/semantic-git",
+      "description": "Commit messages that write themselves — Git aliases like git feat and git fix that write conventional commit messages and add the ticket ID from the branch name.",
+      "pushedAt": "2025-12-26T16:01:32Z",
+      "topics": [
+        "demo"
+      ],
+      "languages": [
+        "HTML",
+        "Shell"
+      ],
+      "technologies": [],
+      "packages": []
+    },
+    {
+      "name": "atlesdevidessecretes",
+      "url": "https://github.com/MarcLlobet/atlesdevidessecretes",
+      "description": "An atlas of secret lives, in Catalan — over 120 chronicles and reflections moved from WordPress to a fast static Hugo site, with search and reading times.",
+      "pushedAt": "2025-12-26T15:55:58Z",
+      "topics": [
+        "demo"
+      ],
+      "languages": [
+        "HTML"
+      ],
+      "technologies": [],
+      "packages": []
+    }
+  ],
+  "languages": [
+    {
+      "name": "TypeScript",
+      "repositories": [
+        "gryphon",
+        "MarcLlobet.github.io",
+        "ts-only",
+        "pis-stop",
+        "wordle-app",
+        "mobile-store",
+        "accordion-progress",
+        "gym-grid",
+        "adventofcode",
+        "users-by-colors",
+        "vanilla-documents"
+      ]
+    },
+    {
+      "name": "HTML",
+      "repositories": [
+        "migma",
+        "adventofcode",
+        "scss-helpers",
+        "pet-manager",
+        "semantic-git",
+        "atlesdevidessecretes"
+      ]
+    },
+    {
+      "name": "CSS",
+      "repositories": [
+        "ts-only",
+        "migma",
+        "users-by-colors",
+        "vanilla-documents"
+      ]
+    },
+    {
+      "name": "JavaScript",
+      "repositories": [
+        "scheduling-ui",
+        "image-gallery",
+        "scss-helpers",
+        "users-by-colors"
+      ]
+    },
+    {
+      "name": "SCSS",
+      "repositories": [
+        "scss-helpers"
+      ]
+    },
+    {
+      "name": "Shell",
+      "repositories": [
+        "semantic-git"
+      ]
+    }
+  ],
+  "technologies": [
+    {
+      "name": "React",
+      "repositories": [
+        "gryphon",
+        "MarcLlobet.github.io",
+        "pis-stop",
+        "wordle-app",
+        "migma",
+        "mobile-store",
+        "accordion-progress",
+        "gym-grid",
+        "scheduling-ui",
+        "image-gallery",
+        "pet-manager"
+      ]
+    },
+    {
+      "name": "Vite",
+      "repositories": [
+        "gryphon",
+        "MarcLlobet.github.io",
+        "pis-stop",
+        "wordle-app",
+        "mobile-store",
+        "accordion-progress",
+        "gym-grid",
+        "adventofcode",
+        "pet-manager",
+        "vanilla-documents"
+      ]
+    },
+    {
+      "name": "Vitest",
+      "repositories": [
+        "gryphon",
+        "MarcLlobet.github.io",
+        "pis-stop",
+        "wordle-app",
+        "mobile-store",
+        "accordion-progress",
+        "gym-grid",
+        "pet-manager",
+        "vanilla-documents"
+      ]
+    },
+    {
+      "name": "Testing Library",
+      "repositories": [
+        "gryphon",
+        "MarcLlobet.github.io",
+        "pis-stop",
+        "mobile-store",
+        "accordion-progress",
+        "scheduling-ui",
+        "pet-manager"
+      ]
+    },
+    {
+      "name": "Playwright",
+      "repositories": [
+        "MarcLlobet.github.io",
+        "mobile-store",
+        "accordion-progress",
+        "pet-manager",
+        "vanilla-documents"
+      ]
+    },
+    {
+      "name": "Next.js",
+      "repositories": [
+        "gryphon",
+        "MarcLlobet.github.io",
+        "migma",
+        "mobile-store"
+      ]
+    },
+    {
+      "name": "styled-components",
+      "repositories": [
+        "MarcLlobet.github.io",
+        "accordion-progress",
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "Emotion",
+      "repositories": [
+        "gym-grid",
+        "pet-manager"
+      ]
+    },
+    {
+      "name": "Jest",
+      "repositories": [
+        "image-gallery",
+        "users-by-colors"
+      ]
+    },
+    {
+      "name": "Redux",
+      "repositories": [
+        "scheduling-ui",
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "Storybook",
+      "repositories": [
+        "mobile-store",
+        "vanilla-documents"
+      ]
+    },
+    {
+      "name": "webpack",
+      "repositories": [
+        "image-gallery",
+        "users-by-colors"
+      ]
+    },
+    {
+      "name": "Cypress",
+      "repositories": [
+        "users-by-colors"
+      ]
+    },
+    {
+      "name": "Express",
+      "repositories": [
+        "wordle-app"
+      ]
+    },
+    {
+      "name": "Tailwind CSS",
+      "repositories": [
+        "pis-stop"
+      ]
+    },
+    {
+      "name": "Three.js",
+      "repositories": [
+        "gryphon"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "name": "husky",
+      "repositories": [
+        "gryphon",
+        "MarcLlobet.github.io",
+        "ts-only",
+        "wordle-app",
+        "mobile-store",
+        "accordion-progress",
+        "pet-manager",
+        "vanilla-documents"
+      ]
+    },
+    {
+      "name": "jiti",
+      "repositories": [
+        "MarcLlobet.github.io",
+        "ts-only",
+        "pis-stop",
+        "wordle-app",
+        "mobile-store",
+        "pet-manager",
+        "vanilla-documents"
+      ]
+    },
+    {
+      "name": "jsdom",
+      "repositories": [
+        "gryphon",
+        "MarcLlobet.github.io",
+        "pis-stop",
+        "mobile-store",
+        "accordion-progress",
+        "pet-manager",
+        "vanilla-documents"
+      ]
+    },
+    {
+      "name": "globals",
+      "repositories": [
+        "MarcLlobet.github.io",
+        "pis-stop",
+        "accordion-progress",
+        "gym-grid",
+        "adventofcode",
+        "pet-manager"
+      ]
+    },
+    {
+      "name": "tsx",
+      "repositories": [
+        "MarcLlobet.github.io",
+        "pis-stop",
+        "wordle-app",
+        "adventofcode",
+        "pet-manager"
+      ]
+    },
+    {
+      "name": "lint-staged",
+      "repositories": [
+        "gryphon",
+        "MarcLlobet.github.io",
+        "mobile-store"
+      ]
+    },
+    {
+      "name": "msw",
+      "repositories": [
+        "gryphon",
+        "MarcLlobet.github.io",
+        "mobile-store"
+      ]
+    },
+    {
+      "name": "stylelint",
+      "repositories": [
+        "MarcLlobet.github.io",
+        "image-gallery",
+        "scss-helpers"
+      ]
+    },
+    {
+      "name": "@babel/core",
+      "repositories": [
+        "image-gallery",
+        "users-by-colors"
+      ]
+    },
+    {
+      "name": "@babel/preset-env",
+      "repositories": [
+        "image-gallery",
+        "users-by-colors"
+      ]
+    },
+    {
+      "name": "@material-ui/core",
+      "repositories": [
+        "scheduling-ui",
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "babel-jest",
+      "repositories": [
+        "image-gallery",
+        "users-by-colors"
+      ]
+    },
+    {
+      "name": "css-loader",
+      "repositories": [
+        "image-gallery",
+        "users-by-colors"
+      ]
+    },
+    {
+      "name": "enzyme",
+      "repositories": [
+        "scheduling-ui",
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "enzyme-adapter-react-16",
+      "repositories": [
+        "scheduling-ui",
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "html-validate",
+      "repositories": [
+        "MarcLlobet.github.io",
+        "accordion-progress"
+      ]
+    },
+    {
+      "name": "html-webpack-plugin",
+      "repositories": [
+        "image-gallery",
+        "users-by-colors"
+      ]
+    },
+    {
+      "name": "jest-fetch-mock",
+      "repositories": [
+        "scheduling-ui",
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "mini-css-extract-plugin",
+      "repositories": [
+        "image-gallery",
+        "users-by-colors"
+      ]
+    },
+    {
+      "name": "node-sass",
+      "repositories": [
+        "image-gallery",
+        "scss-helpers"
+      ]
+    },
+    {
+      "name": "postcss-loader",
+      "repositories": [
+        "image-gallery",
+        "users-by-colors"
+      ]
+    },
+    {
+      "name": "react-redux",
+      "repositories": [
+        "scheduling-ui",
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "react-test-renderer",
+      "repositories": [
+        "scheduling-ui",
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "redux-logger",
+      "repositories": [
+        "scheduling-ui",
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "redux-mock-store",
+      "repositories": [
+        "scheduling-ui",
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "redux-saga",
+      "repositories": [
+        "scheduling-ui",
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "storybook",
+      "repositories": [
+        "mobile-store",
+        "vanilla-documents"
+      ]
+    },
+    {
+      "name": "style-loader",
+      "repositories": [
+        "image-gallery",
+        "users-by-colors"
+      ]
+    },
+    {
+      "name": "ts-only",
+      "repositories": [
+        "MarcLlobet.github.io",
+        "pis-stop"
+      ]
+    },
+    {
+      "name": "webpack-cli",
+      "repositories": [
+        "image-gallery",
+        "users-by-colors"
+      ]
+    },
+    {
+      "name": "webpack-dev-server",
+      "repositories": [
+        "image-gallery",
+        "users-by-colors"
+      ]
+    },
+    {
+      "name": "@axe-core/playwright",
+      "repositories": [
+        "mobile-store"
+      ]
+    },
+    {
+      "name": "@babel/plugin-transform-runtime",
+      "repositories": [
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "@babel/preset-react",
+      "repositories": [
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "@babel/preset-typescript",
+      "repositories": [
+        "users-by-colors"
+      ]
+    },
+    {
+      "name": "@fontsource-variable/source-sans-3",
+      "repositories": [
+        "accordion-progress"
+      ]
+    },
+    {
+      "name": "@hookform/resolvers",
+      "repositories": [
+        "gryphon"
+      ]
+    },
+    {
+      "name": "@material-ui/icons",
+      "repositories": [
+        "scheduling-ui"
+      ]
+    },
+    {
+      "name": "@mui/icons-material",
+      "repositories": [
+        "pet-manager"
+      ]
+    },
+    {
+      "name": "@mui/material",
+      "repositories": [
+        "pet-manager"
+      ]
+    },
+    {
+      "name": "@mui/utils",
+      "repositories": [
+        "pet-manager"
+      ]
+    },
+    {
+      "name": "@octokit/graphql",
+      "repositories": [
+        "MarcLlobet.github.io"
+      ]
+    },
+    {
+      "name": "@octokit/types",
+      "repositories": [
+        "MarcLlobet.github.io"
+      ]
+    },
+    {
+      "name": "@tailwindcss/vite",
+      "repositories": [
+        "pis-stop"
+      ]
+    },
+    {
+      "name": "@tanstack/react-query",
+      "repositories": [
+        "gryphon"
+      ]
+    },
+    {
+      "name": "@tanstack/react-query-devtools",
+      "repositories": [
+        "gryphon"
+      ]
+    },
+    {
+      "name": "@untitledui/icons",
+      "repositories": [
+        "pis-stop"
+      ]
+    },
+    {
+      "name": "ably",
+      "repositories": [
+        "pis-stop"
+      ]
+    },
+    {
+      "name": "ajv",
+      "repositories": [
+        "ts-only"
+      ]
+    },
+    {
+      "name": "autoprefixer",
+      "repositories": [
+        "users-by-colors"
+      ]
+    },
+    {
+      "name": "axios",
+      "repositories": [
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "babel-eslint",
+      "repositories": [
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "babel-loader",
+      "repositories": [
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "babel-plugin-react-compiler",
+      "repositories": [
+        "gryphon"
+      ]
+    },
+    {
+      "name": "babel-plugin-transform-class-properties",
+      "repositories": [
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "bootstrap",
+      "repositories": [
+        "scheduling-ui"
+      ]
+    },
+    {
+      "name": "copy-webpack-plugin",
+      "repositories": [
+        "users-by-colors"
+      ]
+    },
+    {
+      "name": "cors",
+      "repositories": [
+        "wordle-app"
+      ]
+    },
+    {
+      "name": "cra-template",
+      "repositories": [
+        "scheduling-ui"
+      ]
+    },
+    {
+      "name": "cross-env",
+      "repositories": [
+        "pet-manager"
+      ]
+    },
+    {
+      "name": "dotenv",
+      "repositories": [
+        "MarcLlobet.github.io"
+      ]
+    },
+    {
+      "name": "extend-expect",
+      "repositories": [
+        "accordion-progress"
+      ]
+    },
+    {
+      "name": "favicons-webpack-plugin",
+      "repositories": [
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "file-loader",
+      "repositories": [
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "fontsource-roboto",
+      "repositories": [
+        "scheduling-ui"
+      ]
+    },
+    {
+      "name": "fs",
+      "repositories": [
+        "scss-helpers"
+      ]
+    },
+    {
+      "name": "glob",
+      "repositories": [
+        "wordle-app"
+      ]
+    },
+    {
+      "name": "happy-dom",
+      "repositories": [
+        "accordion-progress"
+      ]
+    },
+    {
+      "name": "helvatica-neue-lt",
+      "repositories": [
+        "users-by-colors"
+      ]
+    },
+    {
+      "name": "html-loader",
+      "repositories": [
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "jest-environment-jsdom",
+      "repositories": [
+        "users-by-colors"
+      ]
+    },
+    {
+      "name": "jest-localstorage-mock",
+      "repositories": [
+        "scheduling-ui"
+      ]
+    },
+    {
+      "name": "jest-styled-components",
+      "repositories": [
+        "MarcLlobet.github.io"
+      ]
+    },
+    {
+      "name": "json-server",
+      "repositories": [
+        "pet-manager"
+      ]
+    },
+    {
+      "name": "lato-font",
+      "repositories": [
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "leaflet",
+      "repositories": [
+        "pis-stop"
+      ]
+    },
+    {
+      "name": "lodash",
+      "repositories": [
+        "scheduling-ui"
+      ]
+    },
+    {
+      "name": "lucide-react",
+      "repositories": [
+        "gryphon"
+      ]
+    },
+    {
+      "name": "maplibre-gl",
+      "repositories": [
+        "gryphon"
+      ]
+    },
+    {
+      "name": "markdown-it",
+      "repositories": [
+        "ts-only"
+      ]
+    },
+    {
+      "name": "moment",
+      "repositories": [
+        "scheduling-ui"
+      ]
+    },
+    {
+      "name": "node-fetch",
+      "repositories": [
+        "users-by-colors"
+      ]
+    },
+    {
+      "name": "nodemon",
+      "repositories": [
+        "wordle-app"
+      ]
+    },
+    {
+      "name": "optimize-css-assets-webpack-plugin",
+      "repositories": [
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "path",
+      "repositories": [
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "playwright-extra",
+      "repositories": [
+        "MarcLlobet.github.io"
+      ]
+    },
+    {
+      "name": "playwright-extra-plugin-stealth",
+      "repositories": [
+        "MarcLlobet.github.io"
+      ]
+    },
+    {
+      "name": "postcss",
+      "repositories": [
+        "users-by-colors"
+      ]
+    },
+    {
+      "name": "postcss-styled-syntax",
+      "repositories": [
+        "MarcLlobet.github.io"
+      ]
+    },
+    {
+      "name": "prop-types",
+      "repositories": [
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "protomaps-leaflet",
+      "repositories": [
+        "pis-stop"
+      ]
+    },
+    {
+      "name": "puppeteer-extra-plugin-stealth",
+      "repositories": [
+        "MarcLlobet.github.io"
+      ]
+    },
+    {
+      "name": "qrcode",
+      "repositories": [
+        "pis-stop"
+      ]
+    },
+    {
+      "name": "react-aria-components",
+      "repositories": [
+        "pis-stop"
+      ]
+    },
+    {
+      "name": "react-bottom-scroll-listener",
+      "repositories": [
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "react-hook-form",
+      "repositories": [
+        "gryphon"
+      ]
+    },
+    {
+      "name": "react-leaflet",
+      "repositories": [
+        "pis-stop"
+      ]
+    },
+    {
+      "name": "react-masonry-component",
+      "repositories": [
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "react-modal",
+      "repositories": [
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "react-router-dom",
+      "repositories": [
+        "pet-manager"
+      ]
+    },
+    {
+      "name": "react-scripts",
+      "repositories": [
+        "scheduling-ui"
+      ]
+    },
+    {
+      "name": "react-select",
+      "repositories": [
+        "gym-grid"
+      ]
+    },
+    {
+      "name": "sass-loader",
+      "repositories": [
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "serve",
+      "repositories": [
+        "mobile-store"
+      ]
+    },
+    {
+      "name": "shiki",
+      "repositories": [
+        "ts-only"
+      ]
+    },
+    {
+      "name": "source-map-loader",
+      "repositories": [
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "styled-system",
+      "repositories": [
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "stylelint-config-airbnb",
+      "repositories": [
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "stylelint-config-prettier",
+      "repositories": [
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "stylelint-config-recommended",
+      "repositories": [
+        "MarcLlobet.github.io"
+      ]
+    },
+    {
+      "name": "stylelint-config-sass-guidelines",
+      "repositories": [
+        "scss-helpers"
+      ]
+    },
+    {
+      "name": "stylelint-csstree-validator",
+      "repositories": [
+        "scss-helpers"
+      ]
+    },
+    {
+      "name": "stylelint-order",
+      "repositories": [
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "stylelint-prettier",
+      "repositories": [
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "stylelint-scss",
+      "repositories": [
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "supertest",
+      "repositories": [
+        "wordle-app"
+      ]
+    },
+    {
+      "name": "svg-inline-loader",
+      "repositories": [
+        "users-by-colors"
+      ]
+    },
+    {
+      "name": "tailwind-merge",
+      "repositories": [
+        "pis-stop"
+      ]
+    },
+    {
+      "name": "tailwindcss-animate",
+      "repositories": [
+        "pis-stop"
+      ]
+    },
+    {
+      "name": "tailwindcss-react-aria-components",
+      "repositories": [
+        "pis-stop"
+      ]
+    },
+    {
+      "name": "terser-webpack-plugin",
+      "repositories": [
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "ts-jest",
+      "repositories": [
+        "users-by-colors"
+      ]
+    },
+    {
+      "name": "ts-loader",
+      "repositories": [
+        "users-by-colors"
+      ]
+    },
+    {
+      "name": "ts-node",
+      "repositories": [
+        "users-by-colors"
+      ]
+    },
+    {
+      "name": "url-loader",
+      "repositories": [
+        "image-gallery"
+      ]
+    },
+    {
+      "name": "vite-plugin-svgr",
+      "repositories": [
+        "gym-grid"
+      ]
+    },
+    {
+      "name": "vite-plugin-vercel",
+      "repositories": [
+        "pet-manager"
+      ]
+    },
+    {
+      "name": "yaml",
+      "repositories": [
+        "ts-only"
+      ]
+    },
+    {
+      "name": "zod",
+      "repositories": [
+        "gryphon"
+      ]
+    }
+  ]
+}
