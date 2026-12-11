@@ -7,17 +7,23 @@ export const config = {
   exclude: ["MarcLlobet"],
   /** Only repositories changed in this many years count: old work shouldn't outweigh today's. */
   activeYears: 3,
+  /** A language counts in a repository only from this share of its code: a stray script or HTML file doesn't. */
+  languageShare: 0.1,
   /** How many of each the README lists; the JSON keeps them all. */
   top: { languages: 6, technologies: 10, packages: 10 },
   /**
    * Which packages are a technology, and its name. A package is matched by its
-   * exact name, or by its scope when the key ends in `/*`. The order of the
+   * exact name, or by prefix when the key ends in `*`. Pieces of a technology
+   * (react-dom, @vitejs/plugin-react…) map to it too, so they aren't listed
+   * again among the packages. The order of the
    * README comes from how many repositories use each one, not from this list.
    * Languages (TypeScript, CSS…) come from GitHub's language data, not from here.
    */
   technologies: {
     react: "React",
+    "react-dom": "React",
     next: "Next.js",
+    "@next/*": "Next.js",
     vue: "Vue",
     svelte: "Svelte",
     astro: "Astro",
@@ -41,6 +47,7 @@ export const config = {
     fastify: "Fastify",
     prisma: "Prisma",
     vite: "Vite",
+    "@vitejs/*": "Vite",
     webpack: "webpack",
     esbuild: "esbuild",
     vitest: "Vitest",
@@ -50,11 +57,23 @@ export const config = {
     cypress: "Cypress",
     "@storybook/*": "Storybook",
     "@testing-library/*": "Testing Library",
-    eslint: "ESLint",
-    prettier: "Prettier",
   } as Record<string, string>,
-  /** Packages never listed among the most used: they say nothing about the work. */
-  ignorePackages: ["@types/*"],
+  /**
+   * Packages never listed among the most used, besides the technologies above:
+   * types, the language itself, and lint and format tooling, which nearly every
+   * repository has and which say nothing about the work.
+   */
+  ignorePackages: [
+    "@types/*",
+    "typescript",
+    "eslint",
+    "eslint-*",
+    "@eslint/*",
+    "typescript-eslint",
+    "@typescript-eslint/*",
+    "prettier",
+    "prettier-*",
+  ],
 } as const;
 
 export type Config = typeof config;

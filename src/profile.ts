@@ -37,6 +37,7 @@ export type Profile = {
   }[];
   languages: Usage[];
   technologies: Usage[];
+  /** Packages that aren't a technology, a piece of one, or in `ignorePackages`. */
   packages: Usage[];
 };
 
@@ -44,13 +45,14 @@ type Settings = {
   user: string;
   exclude: readonly string[];
   activeYears: number;
+  languageShare: number;
   technologies: Record<string, string>;
   ignorePackages: readonly string[];
 };
 
-/** Whether `name` matches `pattern`: exactly, or by scope when it ends in `/*`. */
+/** Whether `name` matches `pattern`: exactly, or by prefix when it ends in `*`. */
 export const matches = (name: string, pattern: string): boolean =>
-  pattern.endsWith("/*")
+  pattern.endsWith("*")
     ? name.startsWith(pattern.slice(0, -1))
     : name === pattern;
 
@@ -61,11 +63,14 @@ export const technologyOf = (
 ): string | undefined =>
   Object.entries(technologies).find(([pattern]) => matches(pkg, pattern))?.[1];
 
-/** Languages by the bytes GitHub counts, largest first. */
-const languagesOf = (languages: Record<string, number>): string[] =>
-  Object.entries(languages)
+/** Languages that are at least `share` of the bytes GitHub counts, largest first. */
+const languagesOf = (languages: Record<string, number>, share: number): string[] => {
+  const total = Object.values(languages).reduce((sum, bytes) => sum + bytes, 0);
+  return Object.entries(languages)
+    .filter(([, bytes]) => bytes >= total * share)
     .sort(([, a], [, b]) => b - a)
     .map(([name]) => name);
+};
 
 const unique = (names: string[]): string[] => [...new Set(names)];
 
@@ -119,20 +124,20 @@ export const buildProfile = (
       description: repository.description,
       pushedAt: repository.pushedAt,
       topics: repository.topics,
-      languages: languagesOf(repository.languages),
+      languages: languagesOf(repository.languages, settings.languageShare),
       technologies: unique(
         repository.packages.flatMap(
           (pkg) => technologyOf(pkg, settings.technologies) ?? [],
         ),
       ),
-      packages: [...repository.packages]
-        .filter(
-          (pkg) => !settings.ignorePackages.some((pattern) => matches(pkg, pattern)),
-        )
-        .sort(),
+      packages: [...repository.packages].sort(),
     }));
   const per = (key: "languages" | "technologies" | "packages") =>
     usage(repositories.map((repository) => ({ name: repository.name, items: repository[key] })));
+  // The most used packages are the ones no other line already says.
+  const isOther = (pkg: string) =>
+    technologyOf(pkg, settings.technologies) === undefined &&
+    !settings.ignorePackages.some((pattern) => matches(pkg, pattern));
   return {
     generatedAt: now.toISOString(),
     user: settings.user,
@@ -140,6 +145,6 @@ export const buildProfile = (
     repositories,
     languages: per("languages"),
     technologies: per("technologies"),
-    packages: per("packages"),
+    packages: per("packages").filter(({ name }) => isOther(name)),
   };
 };

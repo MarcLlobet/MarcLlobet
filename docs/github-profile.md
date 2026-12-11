@@ -44,7 +44,9 @@ None aggregates the technologies and packages of all of a user's repositories, c
 
 1. lists my public repositories, without forks or archived ones, changed in the last few years;
 2. reads each one's languages, and the dependencies in its `package.json`;
-3. counts, for each language, technology and package, **how many repositories use it**, not how many bytes;
+3. counts, for each language, technology and package, **how many repositories use it**, not how many bytes. A language counts in a repository only when it is at least 10% of its code, so a stray script or HTML page doesn't;
 4. writes [`data/profile.json`](../data/profile.json), which the portfolio can read, and rewrites the section of the README between `<!-- profile:start -->` and `<!-- profile:end -->`, as plain text.
 
-Which packages count as a *technology* (React, Next.js, Vite…) is a list in [`src/config.ts`](../src/config.ts): the list decides what is shown, and the repositories decide the order.
+Which packages count as a *technology* (React, Next.js, Vite…) is a list in [`src/config.ts`](../src/config.ts): the list decides what is shown, and the repositories decide the order. Pieces of a technology (`react-dom`, `@vitejs/plugin-react`…) map to it too.
+
+The *most used packages* line lists the rest: packages that aren't a technology or a piece of one, nor in `ignorePackages` (types, `typescript` itself, and lint and format tooling, which nearly every repository has). Each repository's entry in the JSON still keeps all its packages.
