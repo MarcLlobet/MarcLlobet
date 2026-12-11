@@ -1,10 +1,11 @@
 // One kind as GitHub's sidebar shows languages: a heading, a stacked bar, and a
 // legend of dot, name and share. Drawn as an SVG because a README can't style
 // HTML. The shares are among everything of that kind; what isn't featured is
-// one grey "Other" segment, and the README lists it as text.
+// one grey "Other" segment, and the README lists it as text. One SVG per theme
+// (colors from Primer, theme.ts), because an image can't follow GitHub's theme.
 import { renderToStaticMarkup } from "react-dom/server";
 import type { Usage } from "../profile.ts";
-import { colorOf, OTHER } from "./colors.ts";
+import { colorOf, themeColors, type Theme } from "./theme.ts";
 
 const WIDTH = 480;
 const BAR_Y = 38;
@@ -24,28 +25,27 @@ const SPACE = 26;
 export const percent = (count: number, total: number): string =>
   `${((count / Math.max(1, total)) * 100).toFixed(1)}%`;
 
-const STYLE = `
-  :root { --text: #1f2328; --muted: #59636e; }
-  @media (prefers-color-scheme: dark) { :root { --text: #f0f6fc; --muted: #9198a1; } }
-  text { font: 14px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--text); }
+const style = (text: string, muted: string): string => `
+  text { font: 14px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: ${text}; }
   .title { font-weight: 600; font-size: 18px; }
   .name { font-weight: 600; }
-  .share { fill: var(--muted); }
+  .share { fill: ${muted}; }
 `;
 
 type Segment = { name: string; color: string; count: number };
 
-type Props = { title: string; items: Usage[]; featured: number };
+type Props = { title: string; items: Usage[]; featured: number; theme: Theme };
 
-export const Breakdown = ({ title, items, featured }: Props) => {
+export const Breakdown = ({ title, items, featured, theme }: Props) => {
+  const colors = themeColors(theme);
   const total = items.reduce((sum, item) => sum + item.repositories.length, 0);
   const shown: Segment[] = items.slice(0, featured).map(({ name, repositories }, index) => ({
     name,
-    color: colorOf(name, index),
+    color: colorOf(name, index, colors),
     count: repositories.length,
   }));
   const rest = total - shown.reduce((sum, item) => sum + item.count, 0);
-  const segments = rest > 0 ? [...shown, { name: "Other", color: OTHER, count: rest }] : shown;
+  const segments = rest > 0 ? [...shown, { name: "Other", color: colors.other, count: rest }] : shown;
 
   // The bar: each segment as wide as its share, 2px apart, in a rounded track.
   let at = 0;
@@ -82,7 +82,7 @@ export const Breakdown = ({ title, items, featured }: Props) => {
       aria-label={title}
     >
       <title>{title}</title>
-      <style>{STYLE}</style>
+      <style>{style(colors.text, colors.muted)}</style>
       <clipPath id="track">
         <rect x={0} y={BAR_Y} width={WIDTH} height={BAR_HEIGHT} rx={BAR_HEIGHT / 2} />
       </clipPath>
@@ -110,5 +110,5 @@ export const Breakdown = ({ title, items, featured }: Props) => {
 };
 
 /** The breakdown as the text of an .svg file. */
-export const renderBreakdown = (title: string, items: Usage[], featured: number): string =>
-  renderToStaticMarkup(<Breakdown title={title} items={items} featured={featured} />);
+export const renderBreakdown = (title: string, items: Usage[], featured: number, theme: Theme): string =>
+  renderToStaticMarkup(<Breakdown title={title} items={items} featured={featured} theme={theme} />);

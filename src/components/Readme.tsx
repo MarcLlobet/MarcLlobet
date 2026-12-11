@@ -12,22 +12,33 @@ type Settings = {
   top: { languages: number; technologies: number; packages: number };
 };
 
-/** The graphs' file names, each with the heading its image is described by. */
+/** The graphs: each is written as assets/<name>-light.svg and assets/<name>-dark.svg. */
 export const CHARTS = [
-  { file: "languages.svg", kind: "languages", title: "Languages" },
-  { file: "technologies.svg", kind: "technologies", title: "Technologies" },
-  { file: "packages.svg", kind: "packages", title: "Most used packages" },
+  { name: "languages", kind: "languages", title: "Languages" },
+  { name: "technologies", kind: "technologies", title: "Technologies" },
+  { name: "packages", kind: "packages", title: "Most used packages" },
 ] as const;
+
+export const THEMES = ["light", "dark"] as const;
 
 const total = (items: Usage[]): number =>
   items.reduce((sum, item) => sum + item.repositories.length, 0);
 
 const Images = ({ profile }: { profile: Profile }) => (
   <p>
-    {CHARTS.filter(({ kind }) => profile[kind].length > 0).map(({ file, title }) => (
-      // `lazy` also stops React 19 from adding a <link rel="preload"> for each image.
-      <Fragment key={file}>
-        <img src={`assets/${file}`} alt={title} width={480} loading="lazy" />
+    {CHARTS.filter(({ kind }) => profile[kind].length > 0).map(({ name, title }) => (
+      <Fragment key={name}>
+        {/* GitHub shows the image whose suffix matches the theme chosen on GitHub, and hides the other.
+            `lazy` stops React 19 from adding a <link rel="preload"> for each image. */}
+        {THEMES.map((theme) => (
+          <img
+            key={theme}
+            src={`assets/${name}-${theme}.svg#gh-${theme}-mode-only`}
+            alt={title}
+            width={480}
+            loading="lazy"
+          />
+        ))}
         <br />
       </Fragment>
     ))}
