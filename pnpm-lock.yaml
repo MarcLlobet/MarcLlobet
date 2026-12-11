@@ -185,6 +185,9 @@ importers:
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.16.0(jiti@2.7.0))
+      '@primer/primitives':
+        specifier: ^11.10.1
+        version: 11.10.1
       '@types/node':
         specifier: ^24.0.0
         version: 24.19.5
@@ -200,6 +203,9 @@ importers:
       jiti:
         specifier: ^2.7.0
         version: 2.7.0
+      linguist-languages:
+        specifier: ^9.6.0
+        version: 9.6.0
       msw:
         specifier: ^3.0.10
         version: 3.0.10(@types/node@24.19.5)(typescript@5.9.3)
@@ -495,6 +501,9 @@ packages:
 
   '@open-draft/until@3.0.1':
     resolution: {integrity: sha512-s7/9ELP4aP9YZtW7RJaa0Xf3RISaRH9+EFN18FtykJYRHGNrl8f9ymvoNXzjhrjmftFvkQudtuDU9RYhk0xs3A==}
+
+  '@primer/primitives@11.10.1':
+    resolution: {integrity: sha512-JY18zbxWucJx0xbUlVjYl1fER2jRadMhZPkbHada2fbNicnjdkEWtuoilIPbEYE7qFc+kqWpO8mGoYPyexVbvw==}
 
   '@types/debug@4.1.13':
     resolution: {integrity: sha512-KSVgmQmzMwPlmtljOomayoR89W4FynCAi3E8PPs7vmDVPe84hT+vGPKkJfThkmXs0x0jAaa9U8uW8bbfyS2fWw==}
@@ -821,6 +830,9 @@ packages:
   levn@0.4.1:
     resolution: {integrity: sha512-+bT2uH4E5LGE7h/n3evcS/sQlJXCpIp6ym8OWJ5eV6+67Dsql/LaaT7qJBAt2rzfoa/5QBGBhxDix1dMt2kQKQ==}
     engines: {node: '>= 0.8.0'}
+
+  linguist-languages@9.6.0:
+    resolution: {integrity: sha512-qkBFz3jHyJdgmBlHP+lGlj1sKCMtWw70Wtt3adRYMJ65/CU1Li/8A2P/pPT0Uh1tBqhZXgdS/FdyWnqZ0zl37A==}
 
   locate-path@6.0.0:
     resolution: {integrity: sha512-iPZK6eYjbxRu3uB4/WZ3EsEIMJFMqAoopl3R+zuq0UjcAm/MO6KCweDgPfP3elTztoKP3KtnVHxTn2NHBSDVUw==}
@@ -1230,6 +1242,8 @@ snapshots:
 
   '@open-draft/until@3.0.1': {}
 
+  '@primer/primitives@11.10.1': {}
+
   '@types/debug@4.1.13':
     dependencies:
       '@types/ms': 2.1.0
@@ -1600,6 +1614,8 @@ snapshots:
     dependencies:
       prelude-ls: 1.2.1
       type-check: 0.4.0
+
+  linguist-languages@9.6.0: {}
 
   locate-path@6.0.0:
     dependencies:

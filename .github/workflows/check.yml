@@ -1,8 +1,11 @@
 name: Check
 
-# On pull requests: types, lint, ts-only, tests, and a build from the mocks.
+# On pull requests, and on every push to main (a merge): types, lint, ts-only,
+# tests, and a build from the mocks.
 on:
   pull_request:
+  push:
+    branches: [main]
 
 permissions:
   contents: read

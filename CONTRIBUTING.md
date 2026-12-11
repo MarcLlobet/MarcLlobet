@@ -21,13 +21,13 @@ flowchart LR
   end
 
   subgraph svg ["3 · Generate SVG graphs"]
-    charts["BarChart.tsx"]
+    charts["Breakdown.tsx"]
     assets[/"assets/*.svg"/]
     charts --> assets
   end
 
   subgraph out ["4 · Place them in the output"]
-    render["Readme.tsx<br/>intro, images, text"]
+    render["Readme.tsx<br/> images, text"]
     readme[["README.md"]]
     render --> readme
   end
@@ -47,11 +47,9 @@ The dotted arrow into `github.ts` is the default: `pnpm build` answers the same 
 | 1. Fetch | [`src/github.ts`](src/github.ts) | Lists my public repositories, then reads each counted one's languages and `package.json` from the GitHub REST API. It uses `GITHUB_TOKEN`, or the GitHub CLI's login locally (5,000 requests an hour instead of 60). |
 | 1. Fetch (dev) | [`src/mocks/`](src/mocks) | [msw](https://mswjs.io) handlers and fixtures for the same three endpoints, including paged results, a fork, an archived and an old repository. Used by every build except `build:production`. |
 | 2. Digest | [`src/profile.ts`](src/profile.ts), [`src/config.ts`](src/config.ts) | Drops forks, archived, excluded and inactive repositories, then counts **how many repositories use** each language (from 10% of the code), technology (a list in `config.ts`) and package. Writes `data/profile.json`, which the portfolio reads. |
-| 3. Graphs | [`src/components/BarChart.tsx`](src/components/BarChart.tsx) | A React component: one horizontal bar chart per kind, rendered to a standalone SVG in `assets/`, with light and dark colors. |
-| 4. Output | [`src/components/Readme.tsx`](src/components/Readme.tsx) | React components rendered to HTML, which GitHub shows in a `.md` file: the intro, the images, and the same numbers as text in a `<details>`. |
+| 3. Graphs | [`src/components/Breakdown.tsx`](src/components/Breakdown.tsx), [`src/components/theme.ts`](src/components/theme.ts) | A React component in the style of GitHub's sidebar languages: a heading, a stacked bar and a legend of dot, name and share, with the top 3 (`featured` in `config.ts`) and the rest as one grey "Other". Rendered to two standalone SVGs per kind in `assets/`, `<kind>-light.svg` and `<kind>-dark.svg`. The colors are GitHub's: text and greys from [Primer](https://primer.style/foundations/primitives) (`@primer/primitives`), language colors from Linguist (`linguist-languages`), both read at build time. |
+| 4. Output | [`src/components/Readme.tsx`](src/components/Readme.tsx) | React components rendered to HTML, which GitHub shows in a `.md` file: the images, and the same numbers as text in a `<details>`. |
 | Entry | [`src/main.ts`](src/main.ts) | Runs the four steps. |
-
-The intro line is `INTRO` in `src/components/Readme.tsx`. Editing `README.md` is pointless: the next build overwrites it.
 
 ## Running it
 
@@ -68,7 +66,7 @@ It needs Node 24 (`.nvmrc`) and pnpm. Node strips the TypeScript types itself; [
 
 | Workflow | When | What it does |
 | --- | --- | --- |
-| [`check.yml`](.github/workflows/check.yml) | Pull requests | `pnpm tscheck` (types), `pnpm lint` (ESLint), [`MarcLlobet/ts-only`](https://github.com/MarcLlobet/ts-only) (fails if a JavaScript file is tracked), `pnpm test`, and `pnpm build` from the mocks, so the whole pipeline runs without touching the real API. |
+| [`check.yml`](.github/workflows/check.yml) | Pull requests, and every push to `main` (a merge) | `pnpm tscheck` (types), `pnpm lint` (ESLint), [`MarcLlobet/ts-only`](https://github.com/MarcLlobet/ts-only) (fails if a JavaScript file is tracked), `pnpm test`, and `pnpm build` from the mocks, so the whole pipeline runs without touching the real API. |
 | [`profile.yml`](.github/workflows/profile.yml) | Every day at 06:23 UTC, and by hand (Actions → Profile data → Run workflow) | Restores `.cache/` (GitHub's ETags and answers from the last run), runs `node src/main.ts --production` with the job's `GITHUB_TOKEN`, then commits `data/profile.json`, `assets/` and `README.md` if they changed. They are gitignored, so they are added with `git add -f`. |
 
 **The ETag cache.** `github.ts` keeps each answer and its `ETag` in `.cache/github.json`, which the workflow saves and restores with `actions/cache` (a new cache each run, restoring the latest). The next run sends the ETag back; GitHub answers `304`, which doesn't count against the rate limit, and the cached body is used. If the repository list answers `304`, nothing changed on GitHub, so the run stops after that one request and commits nothing. If anything changed, only the repositories that did are fetched again. The data's `generatedAt` moves only when the data does, so a run that changes nothing never commits. The cache is used only by `build:production`: the mocks need none.
