@@ -2,6 +2,8 @@
 // token raises the rate limit from 60 requests an hour to 5,000: the workflow
 // passes the job's GITHUB_TOKEN, and locally the GitHub CLI's login is used.
 import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
 import process from "node:process";
 import type { Repository } from "./profile.ts";
 
@@ -27,14 +29,57 @@ const headers = (accept = "application/vnd.github+json"): Record<string, string>
   };
 };
 
+// A cache of GitHub's answers by ETag, kept in a file between runs (the workflow
+// restores it with actions/cache). A request that sends the ETag back gets a
+// 304 when nothing changed, which doesn't count against the rate limit, and the
+// cached body stands in for it. Off until loadCache is called.
+type Cached = { etag: string; link: string | null; body: string };
+const cache = new Map<string, Cached>();
+let caching = false;
+let fresh = 0;
+
+/** Starts caching, with what `file` held at the end of the last run, if anything. */
+export const loadCache = (file: string): void => {
+  caching = true;
+  fresh = 0;
+  cache.clear();
+  try {
+    const saved = JSON.parse(fs.readFileSync(file, "utf8")) as Record<string, Cached>;
+    for (const [key, entry] of Object.entries(saved)) cache.set(key, entry);
+  } catch {
+    // No cache yet, or an unreadable one: every request is a fresh one.
+  }
+};
+
+export const saveCache = (file: string): void => {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify(Object.fromEntries(cache)));
+};
+
+/** How many answers since loadCache were new data, not a 304. Zero means nothing changed on GitHub. */
+export const freshResponses = (): number => fresh;
+
 const get = async (url: string, accept?: string): Promise<Response> => {
-  const response = await fetch(url, { headers: headers(accept) });
+  const key = `${accept ?? ""} ${url}`;
+  const cached = caching ? cache.get(key) : undefined;
+  const response = await fetch(url, {
+    headers: { ...headers(accept), ...(cached ? { "if-none-match": cached.etag } : {}) },
+  });
+  if (cached && response.status === 304)
+    return new Response(cached.body, { status: 200, headers: cached.link ? { link: cached.link } : {} });
+  if (response.ok) fresh++;
+  if (caching && response.ok && response.headers.has("etag")) {
+    const body = await response.text();
+    const link = response.headers.get("link");
+    cache.set(key, { etag: response.headers.get("etag") ?? "", link, body });
+    return new Response(body, { status: 200, headers: link ? { link } : {} });
+  }
   if (!response.ok && response.status !== 404) {
     const limited = response.headers.get("x-ratelimit-remaining") === "0";
     const hint = limited
       ? token
         ? " The rate limit is used up; it resets at the time in x-ratelimit-reset."
-        : " The rate limit is used up. Set GITHUB_TOKEN or run `gh auth login` for 5,000 requests an hour instead of 60, or use `--mock`."
+        : " The rate limit is used up. Set GITHUB_TOKEN or run `gh auth login` for 5,000 requests an hour instead of 60."
       : "";
     throw new Error(`GitHub answered ${response.status} for ${url}.${hint} ${await response.text()}`);
   }

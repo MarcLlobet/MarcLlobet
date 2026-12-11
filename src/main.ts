@@ -1,32 +1,39 @@
-// Reads my repositories from GitHub, writes data/profile.json, the graphs in
-// assets/ and README.md, which is this program's output (it is gitignored, and
-// built from src/readme.template.md). `--dry-run` prints the section and
-// writes nothing. `--mock` answers GitHub's API from src/mocks instead (msw),
-// and writes into .dev/ so the real files stay as they are.
+// Reads my repositories and writes data/profile.json, the graphs in assets/ and
+// README.md: this program's output, all gitignored (the workflow commits them
+// by force). By default GitHub's API is answered from src/mocks (msw);
+// `--production` reads the real one, and keeps GitHub's ETags in .cache/ so that
+// a run with nothing new on GitHub stops after one request.
 //
-//   pnpm build [--dry-run] [--mock]
+//   pnpm build              from the mocks
+//   pnpm build:production   from GitHub's API
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { config } from "./config.ts";
-import { listRepositories, readRepository } from "./github.ts";
-import { buildProfile, isCounted, yearsBefore } from "./profile.ts";
-import { renderChart } from "./charts.ts";
-import { CHARTS, renderSection, replaceSection } from "./readme.ts";
+import { freshResponses, listRepositories, loadCache, readRepository, saveCache } from "./github.ts";
+import { buildProfile, isCounted, yearsBefore, type Profile } from "./profile.ts";
+import { renderChart } from "./components/BarChart.tsx";
+import { CHARTS, renderReadme } from "./components/Readme.tsx";
 
 const root = path.join(import.meta.dirname, "..");
-const mock = process.argv.includes("--mock");
-if (mock) (await import("./mocks/server.ts")).startMocks();
+const production = process.argv.includes("--production");
+if (!production) (await import("./mocks/server.ts")).startMocks();
 
-const out = mock ? path.join(root, ".dev") : root;
-const DATA = path.join(out, "data", "profile.json");
-const README = path.join(out, "README.md");
-const TEMPLATE = path.join(import.meta.dirname, "readme.template.md");
-const ASSETS = path.join(out, "assets");
+const DATA = path.join(root, "data", "profile.json");
+const README = path.join(root, "README.md");
+const ASSETS = path.join(root, "assets");
+const CACHE = path.join(root, ".cache", "github.json");
+
+if (production) loadCache(CACHE);
 
 const now = new Date();
 const since = yearsBefore(now, config.activeYears);
 const listed = await listRepositories(config.user);
+// The repository list answered 304 (none of them changed) and the output exists: done.
+if (production && freshResponses() === 0 && [DATA, README, ASSETS].every((file) => fs.existsSync(file))) {
+  console.info("Nothing new on GitHub since the last run.");
+  process.exit(0);
+}
 // Languages and packages are only read for the repositories that count.
 const repositories = await Promise.all(
   listed
@@ -35,23 +42,27 @@ const repositories = await Promise.all(
     )
     .map((repository) => readRepository(config.user, repository)),
 );
-const profile = buildProfile(repositories, config, now);
-const section = renderSection(profile, config.top);
+const built = buildProfile(repositories, config, now);
+// The date moves only when the data does, so a run that changes nothing commits nothing.
+const previous = fs.existsSync(DATA)
+  ? (JSON.parse(fs.readFileSync(DATA, "utf8")) as Profile)
+  : undefined;
+const profile =
+  previous && JSON.stringify({ ...previous, generatedAt: "" }) === JSON.stringify({ ...built, generatedAt: "" })
+    ? previous
+    : built;
+const readme = renderReadme(profile, config.top);
 
 console.info(
   `${listed.length} public repositories, ${profile.repositories.length} counted (not forks or archived, changed since ${profile.activeSince}).`,
 );
-console.info(section);
+console.info(readme);
 
-if (!process.argv.includes("--dry-run")) {
-  fs.mkdirSync(path.dirname(DATA), { recursive: true });
-  fs.writeFileSync(DATA, `${JSON.stringify(profile, null, 2)}\n`);
-  fs.mkdirSync(ASSETS, { recursive: true });
-  for (const { file, kind, title } of CHARTS)
-    fs.writeFileSync(path.join(ASSETS, file), renderChart(title, profile[kind], config.top[kind]));
-  fs.writeFileSync(
-    README,
-    replaceSection(fs.readFileSync(TEMPLATE, "utf8"), section),
-  );
-  console.info(`Wrote ${path.relative(root, DATA)}, ${path.relative(root, ASSETS)}/*.svg and ${path.relative(root, README)}.`);
-}
+fs.mkdirSync(path.dirname(DATA), { recursive: true });
+fs.writeFileSync(DATA, `${JSON.stringify(profile, null, 2)}\n`);
+fs.mkdirSync(ASSETS, { recursive: true });
+for (const { file, kind, title } of CHARTS)
+  fs.writeFileSync(path.join(ASSETS, file), renderChart(title, profile[kind], config.top[kind]));
+fs.writeFileSync(README, readme);
+console.info(`Wrote ${path.relative(root, DATA)}, ${path.relative(root, ASSETS)}/*.svg and ${path.relative(root, README)}.`);
+if (production) saveCache(CACHE);

@@ -1,10 +1,19 @@
 // The GitHub REST endpoints src/github.ts reads, answered from the fixtures,
 // with the repository list split into pages so the paging is exercised too.
+import { createHash } from "node:crypto";
 import { http, HttpResponse } from "msw";
 import { repositories } from "./fixtures.ts";
 
 const API = "https://api.github.com";
 export const PAGE_SIZE = 4;
+
+/** An answer with its ETag, or a 304 when the request already has this version, as GitHub does. */
+const answer = (request: Request, body: string, headers: Record<string, string> = {}) => {
+  const etag = `"${createHash("sha1").update(body).digest("hex")}"`;
+  return request.headers.get("if-none-match") === etag
+    ? new HttpResponse(null, { status: 304, headers: { etag, ...headers } })
+    : new HttpResponse(body, { headers: { "content-type": "application/json", etag, ...headers } });
+};
 
 const find = (name: string | readonly string[] | undefined) =>
   repositories.find((repository) => repository.name === name);
@@ -27,18 +36,18 @@ export const handlers = [
     const next = new URL(url);
     next.searchParams.set("page", String(page + 1));
     const hasNext = page * PAGE_SIZE < repositories.length;
-    return HttpResponse.json(body, hasNext ? { headers: { link: `<${next}>; rel="next"` } } : {});
+    return answer(request, JSON.stringify(body), hasNext ? { link: `<${next}>; rel="next"` } : {});
   }),
 
-  http.get(`${API}/repos/:user/:name/languages`, ({ params }) => {
+  http.get(`${API}/repos/:user/:name/languages`, ({ params, request }) => {
     const repository = find(params.name);
-    return repository ? HttpResponse.json(repository.languages) : new HttpResponse(null, { status: 404 });
+    return repository ? answer(request, JSON.stringify(repository.languages)) : new HttpResponse(null, { status: 404 });
   }),
 
-  http.get(`${API}/repos/:user/:name/contents/package.json`, ({ params }) => {
+  http.get(`${API}/repos/:user/:name/contents/package.json`, ({ params, request }) => {
     const repository = find(params.name);
     return repository?.packageJson
-      ? HttpResponse.text(JSON.stringify(repository.packageJson))
+      ? answer(request, JSON.stringify(repository.packageJson))
       : new HttpResponse(null, { status: 404 });
   }),
 ];

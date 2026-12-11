@@ -1,7 +1,6 @@
 name: Check
 
-# On pull requests: types, tests, and a dry run against my real repositories
-# that prints the README section and writes nothing.
+# On pull requests: types, lint, ts-only, tests, and a build from the mocks.
 on:
   pull_request:
 
@@ -23,6 +22,6 @@ jobs:
       - run: pnpm lint
       - uses: MarcLlobet/ts-only@v2
       - run: pnpm test
-      - run: pnpm build --dry-run
+      - run: pnpm build
         env:
           GITHUB_TOKEN: ${{ github.token }}
