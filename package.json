@@ -1,0 +1,19 @@
+{
+  "name": "marcllobet-profile",
+  "private": true,
+  "type": "module",
+  "description": "Generates the profile's data and README section from my public repositories.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "generate": "node src/main.ts",
+    "preview": "node src/main.ts --dry-run",
+    "test": "node --test test/*.test.ts",
+    "tscheck": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

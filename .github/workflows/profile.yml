@@ -1,0 +1,42 @@
+name: Profile data
+
+# Once a month, and whenever it is run by hand (Actions → Profile data → Run
+# workflow), reads my public repositories and rewrites data/profile.json and
+# the README's profile section, then commits them. Nothing else starts it.
+# docs/github-profile.md says what it counts and why.
+on:
+  schedule:
+    # The 1st of each month, at 06:23 UTC.
+    - cron: "23 6 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: profile-data
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      # Node.js runs the TypeScript directly, and it needs no dependencies.
+      - run: node src/main.ts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Commit what changed
+        run: |
+          git add README.md data/profile.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the profile data"
+          git push
