@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-11T18:37:38.842Z",
+  "generatedAt": "2026-12-12T22:29:33.290Z",
   "user": "MarcLlobet",
-  "activeSince": "2023-12-11",
+  "activeSince": "2023-12-12",
   "repositories": [
     {
       "name": "gryphon",
@@ -133,11 +133,8 @@
         "demo",
         "developer-tools",
         "github-action",
-        "github-actions",
         "javascript",
         "lint",
-        "linter",
-        "migration",
         "monorepo",
         "typescript"
       ],
