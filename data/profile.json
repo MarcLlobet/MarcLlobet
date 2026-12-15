@@ -1,68 +1,13 @@
 {
-  "generatedAt": "2026-12-13T21:56:29.036Z",
+  "generatedAt": "2026-12-15T02:11:38.790Z",
   "user": "MarcLlobet",
-  "activeSince": "2023-12-13",
+  "activeSince": "2023-12-15",
   "repositories": [
-    {
-      "name": "gryphon",
-      "url": "https://github.com/MarcLlobet/gryphon",
-      "description": "Satellite heat data on a map anyone can open — a thermal Earth-observation frontend built with Next.js and React Query, with map layers that load lazily so the interface stays instant, and typed mocks for tests and local development.",
-      "pushedAt": "2026-12-11T18:19:43Z",
-      "topics": [
-        "demo"
-      ],
-      "languages": [
-        "TypeScript"
-      ],
-      "technologies": [
-        "Next.js",
-        "React",
-        "Three.js",
-        "Testing Library",
-        "Vite",
-        "Vitest"
-      ],
-      "packages": [
-        "@hookform/resolvers",
-        "@next/bundle-analyzer",
-        "@tanstack/react-query",
-        "@tanstack/react-query-devtools",
-        "@testing-library/jest-dom",
-        "@testing-library/react",
-        "@testing-library/user-event",
-        "@types/node",
-        "@types/react",
-        "@types/react-dom",
-        "@types/three",
-        "@vitejs/plugin-react",
-        "@vitest/coverage-v8",
-        "babel-plugin-react-compiler",
-        "eslint",
-        "eslint-config-next",
-        "eslint-config-prettier",
-        "husky",
-        "jsdom",
-        "lint-staged",
-        "lucide-react",
-        "maplibre-gl",
-        "msw",
-        "next",
-        "prettier",
-        "react",
-        "react-dom",
-        "react-hook-form",
-        "three",
-        "typescript",
-        "vite",
-        "vitest",
-        "zod"
-      ]
-    },
     {
       "name": "MarcLlobet.github.io",
       "url": "https://github.com/MarcLlobet/MarcLlobet.github.io",
       "description": "The work speaks for itself — Powered by live data, this portfolio turns my projects into compelling stories and makes the technical and design decisions behind them visible. The impossible triangle reflects my appetite for ambitious challenges and the belief that careful thinking can turn the improbable into something real.",
-      "pushedAt": "2026-12-11T12:30:47Z",
+      "pushedAt": "2026-12-15T00:24:46Z",
       "topics": [],
       "languages": [
         "TypeScript"
@@ -123,49 +68,10 @@
       ]
     },
     {
-      "name": "ts-only",
-      "url": "https://github.com/MarcLlobet/ts-only",
-      "description": "Keep a codebase TypeScript-only — a CLI and GitHub Action that fail when a JavaScript file is committed, tell you how to fix each one and only check the files git tracks.",
-      "pushedAt": "2026-12-11T11:34:10Z",
-      "topics": [
-        "ci",
-        "cli",
-        "demo",
-        "developer-tools",
-        "github-action",
-        "javascript",
-        "lint",
-        "monorepo",
-        "typescript"
-      ],
-      "languages": [
-        "TypeScript",
-        "CSS"
-      ],
-      "technologies": [],
-      "packages": [
-        "@eslint/js",
-        "@types/node",
-        "ajv",
-        "eslint",
-        "eslint-config-prettier",
-        "eslint-plugin-functional",
-        "eslint-plugin-sonarjs",
-        "husky",
-        "jiti",
-        "markdown-it",
-        "prettier",
-        "shiki",
-        "typescript",
-        "typescript-eslint",
-        "yaml"
-      ]
-    },
-    {
       "name": "pis-stop",
       "url": "https://github.com/MarcLlobet/pis-stop",
       "description": null,
-      "pushedAt": "2026-12-07T16:13:53Z",
+      "pushedAt": "2026-12-14T16:13:26Z",
       "topics": [],
       "languages": [
         "TypeScript"
@@ -219,6 +125,100 @@
         "typescript-eslint",
         "vite",
         "vitest"
+      ]
+    },
+    {
+      "name": "gryphon",
+      "url": "https://github.com/MarcLlobet/gryphon",
+      "description": "Satellite heat data on a map anyone can open — a thermal Earth-observation frontend built with Next.js and React Query, with map layers that load lazily so the interface stays instant, and typed mocks for tests and local development.",
+      "pushedAt": "2026-12-11T18:19:43Z",
+      "topics": [
+        "demo"
+      ],
+      "languages": [
+        "TypeScript"
+      ],
+      "technologies": [
+        "Next.js",
+        "React",
+        "Three.js",
+        "Testing Library",
+        "Vite",
+        "Vitest"
+      ],
+      "packages": [
+        "@hookform/resolvers",
+        "@next/bundle-analyzer",
+        "@tanstack/react-query",
+        "@tanstack/react-query-devtools",
+        "@testing-library/jest-dom",
+        "@testing-library/react",
+        "@testing-library/user-event",
+        "@types/node",
+        "@types/react",
+        "@types/react-dom",
+        "@types/three",
+        "@vitejs/plugin-react",
+        "@vitest/coverage-v8",
+        "babel-plugin-react-compiler",
+        "eslint",
+        "eslint-config-next",
+        "eslint-config-prettier",
+        "husky",
+        "jsdom",
+        "lint-staged",
+        "lucide-react",
+        "maplibre-gl",
+        "msw",
+        "next",
+        "prettier",
+        "react",
+        "react-dom",
+        "react-hook-form",
+        "three",
+        "typescript",
+        "vite",
+        "vitest",
+        "zod"
+      ]
+    },
+    {
+      "name": "ts-only",
+      "url": "https://github.com/MarcLlobet/ts-only",
+      "description": "Keep a codebase TypeScript-only — a CLI and GitHub Action that fail when a JavaScript file is committed, tell you how to fix each one and only check the files git tracks.",
+      "pushedAt": "2026-12-11T11:34:10Z",
+      "topics": [
+        "ci",
+        "cli",
+        "demo",
+        "developer-tools",
+        "github-action",
+        "javascript",
+        "lint",
+        "monorepo",
+        "typescript"
+      ],
+      "languages": [
+        "TypeScript",
+        "CSS"
+      ],
+      "technologies": [],
+      "packages": [
+        "@eslint/js",
+        "@types/node",
+        "ajv",
+        "eslint",
+        "eslint-config-prettier",
+        "eslint-plugin-functional",
+        "eslint-plugin-sonarjs",
+        "husky",
+        "jiti",
+        "markdown-it",
+        "prettier",
+        "shiki",
+        "typescript",
+        "typescript-eslint",
+        "yaml"
       ]
     },
     {
@@ -799,10 +799,10 @@
     {
       "name": "TypeScript",
       "repositories": [
-        "gryphon",
         "MarcLlobet.github.io",
-        "ts-only",
         "pis-stop",
+        "gryphon",
+        "ts-only",
         "wordle-app",
         "mobile-store",
         "accordion-progress",
@@ -858,9 +858,9 @@
     {
       "name": "React",
       "repositories": [
-        "gryphon",
         "MarcLlobet.github.io",
         "pis-stop",
+        "gryphon",
         "wordle-app",
         "migma",
         "mobile-store",
@@ -874,9 +874,9 @@
     {
       "name": "Vite",
       "repositories": [
-        "gryphon",
         "MarcLlobet.github.io",
         "pis-stop",
+        "gryphon",
         "wordle-app",
         "mobile-store",
         "accordion-progress",
@@ -889,9 +889,9 @@
     {
       "name": "Vitest",
       "repositories": [
-        "gryphon",
         "MarcLlobet.github.io",
         "pis-stop",
+        "gryphon",
         "wordle-app",
         "mobile-store",
         "accordion-progress",
@@ -903,9 +903,9 @@
     {
       "name": "Testing Library",
       "repositories": [
-        "gryphon",
         "MarcLlobet.github.io",
         "pis-stop",
+        "gryphon",
         "mobile-store",
         "accordion-progress",
         "scheduling-ui",
@@ -925,8 +925,8 @@
     {
       "name": "Next.js",
       "repositories": [
-        "gryphon",
         "MarcLlobet.github.io",
+        "gryphon",
         "migma",
         "mobile-store"
       ]
@@ -1003,8 +1003,8 @@
     {
       "name": "husky",
       "repositories": [
-        "gryphon",
         "MarcLlobet.github.io",
+        "gryphon",
         "ts-only",
         "wordle-app",
         "mobile-store",
@@ -1017,8 +1017,8 @@
       "name": "jiti",
       "repositories": [
         "MarcLlobet.github.io",
-        "ts-only",
         "pis-stop",
+        "ts-only",
         "wordle-app",
         "mobile-store",
         "pet-manager",
@@ -1028,9 +1028,9 @@
     {
       "name": "jsdom",
       "repositories": [
-        "gryphon",
         "MarcLlobet.github.io",
         "pis-stop",
+        "gryphon",
         "mobile-store",
         "accordion-progress",
         "pet-manager",
@@ -1061,16 +1061,16 @@
     {
       "name": "lint-staged",
       "repositories": [
-        "gryphon",
         "MarcLlobet.github.io",
+        "gryphon",
         "mobile-store"
       ]
     },
     {
       "name": "msw",
       "repositories": [
-        "gryphon",
         "MarcLlobet.github.io",
+        "gryphon",
         "mobile-store"
       ]
     },
