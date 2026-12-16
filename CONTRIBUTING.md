@@ -57,6 +57,8 @@ The dotted arrow into `github.ts` is the default: `pnpm build` answers the same 
 | --- | --- |
 | `pnpm build` | msw mocks, replaying `data/profile.json` when it exists; writes `data/`, `assets/` and `README.md`, all gitignored. |
 | `pnpm build:production` | Real GitHub API; writes `data/`, `assets/` and `README.md`. The daily workflow does the same. |
+| `pnpm topics` · `pnpm topics:production` | The topics plan (see below), from the mocks or from GitHub. Changes nothing. |
+| `pnpm topics:apply` | The plan, then applied on GitHub with your `gh` login. |
 | `pnpm check` | Everything below, in order. |
 | `pnpm tscheck` · `pnpm lint` · `pnpm ts-only` · `pnpm test` | Types, ESLint, no JavaScript files, and the unit tests (one runs against the msw handlers). |
 
@@ -68,7 +70,38 @@ It needs Node 24 (`.nvmrc`) and pnpm. Node strips the TypeScript types itself; [
 | --- | --- | --- |
 | [`check.yml`](.github/workflows/check.yml) | Pull requests, and every push to `main` (a merge) | `pnpm tscheck` (types), `pnpm lint` (ESLint), [`MarcLlobet/ts-only`](https://github.com/MarcLlobet/ts-only) (fails if a JavaScript file is tracked), `pnpm test`, and `pnpm build` from the mocks, so the whole pipeline runs without touching the real API. |
 | [`profile.yml`](.github/workflows/profile.yml) | Every day at 06:23 UTC, on every push to `main` (a merge), and by hand (Actions → Profile data → Run workflow) | Restores `.cache/` (GitHub's ETags and answers from the last run), runs `node src/main.ts --production` with the job's `GITHUB_TOKEN`, then commits `data/profile.json`, `assets/` and `README.md` if they changed. They are gitignored, so they are added with `git add -f`. |
+| [`topics.yml`](.github/workflows/topics.yml) | Pull requests and pushes to `main` that change `src/topics/`, and by hand | On a pull request, `pnpm topics:production`: the plan in the job summary. After a merge, `pnpm topics:apply` with the `TOPICS_TOKEN` secret; without it, only the plan. |
 
 **The ETag cache.** `github.ts` keeps each answer and its `ETag` in `.cache/github.json`, which the workflow saves and restores with `actions/cache` (a new cache each run, restoring the latest). The next run sends the ETag back; GitHub answers `304`, which doesn't count against the rate limit, and the cached body is used. If the repository list answers `304`, nothing changed on GitHub, so the run stops after that one request and commits nothing. If anything changed, only the repositories that did are fetched again. The data's `generatedAt` moves only when the data does, so a run that changes nothing never commits. The cache is keyed by a hash of `src/` and `pnpm-lock.yaml`, so after a merge that changes the code no old cache is restored and the output is rebuilt even if GitHub has nothing new. The commit the job makes doesn't start it again: pushes made with the job's own token never start workflows. The cache is used only by `build:production`: the mocks need none.
 
 The daily job runs `pnpm install --frozen-lockfile` first, for React and `tsx`. msw is only loaded when `--production` is absent.
+
+## Topics
+
+Every public repository's GitHub topics come from one file, [`src/topics/catalog.ts`](src/topics/catalog.ts), so they follow the same rules everywhere.
+
+```mermaid
+flowchart LR
+  vocab["vocabulary.ts<br/>the allowed topics, by kind"] --> catalog["catalog.ts<br/>one entry per repository"]
+  catalog --> topics["topics.ts<br/>order, limits, the diff"]
+  topics --> sync["sync.ts"]
+  api[("GitHub")] -- "current topics" --> sync
+  sync -- "plan, or PUT /topics" --> api
+```
+
+**The rules**, enforced by the types and by `topics.ts`:
+
+| | Rule |
+| --- | --- |
+| Vocabulary | Only names from [`vocabulary.ts`](src/topics/vocabulary.ts), lowercase with hyphens, using GitHub's own topic names (`nextjs`, not `next-js`). A topic belongs to one kind only. |
+| `demo` | Not a kind of project: the switch that puts a repository on the portfolio. `demo: true`. |
+| Kinds, in order | `demo`, then **type** (one or two: `web-app`, `cli`…), **language** (one or two), **frameworks**, **tools** (two at most), **themes** (two at most). |
+| Limit | Eight topics at most. |
+| Archived | Left out: GitHub doesn't let their topics change. |
+
+GitHub shows a repository's topics in alphabetical order, whatever order they're sent in: the order above is how the catalog is written and reviewed, not what visitors see.
+
+To add a repository or change one, edit its entry. A topic that isn't in the vocabulary is a type error: add it to the right list first, so the next repository can reuse it. A public repository missing from the catalog is reported and left as it is.
+
+**The token.** Changing another repository's topics needs administration rights on it, which the job's own `GITHUB_TOKEN` doesn't have. Create a fine-grained personal access token (Settings → Developer settings → Fine-grained tokens) for **All repositories** with **Administration: Read and write**, and save it as the repository secret `TOPICS_TOKEN`.
+

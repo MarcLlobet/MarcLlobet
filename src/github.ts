@@ -155,3 +155,18 @@ export const readRepository = async (
   languages: await languagesOf(user, repository.name),
   packages: await packagesOf(user, repository.name),
 });
+
+/**
+ * Replaces all of a repository's topics with `names`. Needs a token allowed to
+ * administer that repository: the job's own GITHUB_TOKEN only reaches this
+ * one, so the Topics workflow passes a personal token (TOPICS_TOKEN).
+ */
+export const replaceTopics = async (user: string, name: string, names: readonly string[]): Promise<void> => {
+  const response = await fetch(`${API}/repos/${user}/${name}/topics`, {
+    method: "PUT",
+    headers: { ...headers(), "content-type": "application/json" },
+    body: JSON.stringify({ names }),
+  });
+  if (!response.ok)
+    throw new Error(`GitHub answered ${response.status} when setting ${name}'s topics. ${await response.text()}`);
+};

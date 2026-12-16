@@ -1,0 +1,48 @@
+name: Topics
+
+# Keeps every public repository's GitHub topics as src/topics/catalog.ts says.
+# On a pull request that changes the catalog: the plan (what would be added
+# and removed), in the job summary. After a merge to main that changes it, and
+# by hand (Actions → Topics → Run workflow): the plan, then applied.
+#
+# Applying changes other repositories, which the job's own token can't do: it
+# needs the TOPICS_TOKEN secret, a fine-grained personal token for all my
+# repositories with "Administration: Read and write". Without it the run only
+# reports. CONTRIBUTING.md has the details.
+on:
+  pull_request:
+    paths: ["src/topics/**", "src/github.ts", ".github/workflows/topics.yml"]
+  push:
+    branches: [main]
+    paths: ["src/topics/**", "src/github.ts", ".github/workflows/topics.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: topics
+
+jobs:
+  topics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Plan
+        if: github.event_name == 'pull_request'
+        run: pnpm topics:production
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Plan and apply
+        if: github.event_name != 'pull_request'
+        run: pnpm topics:apply
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TOPICS_TOKEN: ${{ secrets.TOPICS_TOKEN }}

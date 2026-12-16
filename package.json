@@ -13,7 +13,10 @@
     "test": "node --import tsx --test test/*.test.ts",
     "tscheck": "tsc",
     "lint": "eslint .",
-    "ts-only": "ts-only"
+    "ts-only": "ts-only",
+    "topics": "node --import tsx src/topics/sync.ts",
+    "topics:production": "node --import tsx src/topics/sync.ts --production",
+    "topics:apply": "node --import tsx src/topics/sync.ts --apply"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
