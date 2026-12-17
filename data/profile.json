@@ -1,8 +1,46 @@
 {
-  "generatedAt": "2026-12-16T17:24:51.106Z",
+  "generatedAt": "2026-12-17T13:28:20.071Z",
   "user": "MarcLlobet",
-  "activeSince": "2023-12-16",
+  "activeSince": "2023-12-17",
   "repositories": [
+    {
+      "name": "ts-only",
+      "url": "https://github.com/MarcLlobet/ts-only",
+      "description": "Keep a codebase TypeScript-only — a CLI and GitHub Action that fail when a JavaScript file is committed, tell you how to fix each one and only check the files git tracks.",
+      "pushedAt": "2026-12-16T21:24:07Z",
+      "topics": [
+        "ci",
+        "cli",
+        "demo",
+        "developer-tools",
+        "github-action",
+        "javascript",
+        "lint",
+        "monorepo",
+        "typescript"
+      ],
+      "languages": [
+        "TypeScript"
+      ],
+      "technologies": [],
+      "packages": [
+        "@eslint/js",
+        "@types/node",
+        "ajv",
+        "eslint",
+        "eslint-config-prettier",
+        "eslint-plugin-functional",
+        "eslint-plugin-sonarjs",
+        "husky",
+        "jiti",
+        "markdown-it",
+        "prettier",
+        "shiki",
+        "typescript",
+        "typescript-eslint",
+        "yaml"
+      ]
+    },
     {
       "name": "MarcLlobet.github.io",
       "url": "https://github.com/MarcLlobet/MarcLlobet.github.io",
@@ -180,45 +218,6 @@
         "vite",
         "vitest",
         "zod"
-      ]
-    },
-    {
-      "name": "ts-only",
-      "url": "https://github.com/MarcLlobet/ts-only",
-      "description": "Keep a codebase TypeScript-only — a CLI and GitHub Action that fail when a JavaScript file is committed, tell you how to fix each one and only check the files git tracks.",
-      "pushedAt": "2026-12-11T11:34:10Z",
-      "topics": [
-        "ci",
-        "cli",
-        "demo",
-        "developer-tools",
-        "github-action",
-        "javascript",
-        "lint",
-        "monorepo",
-        "typescript"
-      ],
-      "languages": [
-        "TypeScript",
-        "CSS"
-      ],
-      "technologies": [],
-      "packages": [
-        "@eslint/js",
-        "@types/node",
-        "ajv",
-        "eslint",
-        "eslint-config-prettier",
-        "eslint-plugin-functional",
-        "eslint-plugin-sonarjs",
-        "husky",
-        "jiti",
-        "markdown-it",
-        "prettier",
-        "shiki",
-        "typescript",
-        "typescript-eslint",
-        "yaml"
       ]
     },
     {
@@ -799,10 +798,10 @@
     {
       "name": "TypeScript",
       "repositories": [
+        "ts-only",
         "MarcLlobet.github.io",
         "pis-stop",
         "gryphon",
-        "ts-only",
         "wordle-app",
         "mobile-store",
         "accordion-progress",
@@ -824,21 +823,20 @@
       ]
     },
     {
-      "name": "CSS",
-      "repositories": [
-        "ts-only",
-        "migma",
-        "users-by-colors",
-        "vanilla-documents"
-      ]
-    },
-    {
       "name": "JavaScript",
       "repositories": [
         "scheduling-ui",
         "image-gallery",
         "scss-helpers",
         "users-by-colors"
+      ]
+    },
+    {
+      "name": "CSS",
+      "repositories": [
+        "migma",
+        "users-by-colors",
+        "vanilla-documents"
       ]
     },
     {
@@ -1003,9 +1001,9 @@
     {
       "name": "husky",
       "repositories": [
+        "ts-only",
         "MarcLlobet.github.io",
         "gryphon",
-        "ts-only",
         "wordle-app",
         "mobile-store",
         "accordion-progress",
@@ -1016,9 +1014,9 @@
     {
       "name": "jiti",
       "repositories": [
+        "ts-only",
         "MarcLlobet.github.io",
         "pis-stop",
-        "ts-only",
         "wordle-app",
         "mobile-store",
         "pet-manager",

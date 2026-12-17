@@ -11,4 +11,4 @@
   .c4 { fill: var(--color-4); }
   .c5 { fill: var(--color-5); }
   .other { fill: var(--other); }
-</style><text x="0" y="17" class="title">Languages</text><g><circle cx="4" cy="42" r="4" fill="#f1e05a"></circle><text x="16" y="46">JavaScript<tspan class="share" dx="4">14.8%</tspan></text></g><g><circle cx="142" cy="42" r="4" fill="#c6538c"></circle><text x="154" y="46">SCSS<tspan class="share" dx="4">3.7%</tspan></text></g><g><circle cx="4" cy="62" r="4" fill="#89e051"></circle><text x="16" y="66">Shell<tspan class="share" dx="4">3.7%</tspan></text></g></svg>
+</style><text x="0" y="17" class="title">Languages</text><g><circle cx="4" cy="42" r="4" fill="#663399"></circle><text x="16" y="46">CSS<tspan class="share" dx="4">11.5%</tspan></text></g><g><circle cx="93" cy="42" r="4" fill="#c6538c"></circle><text x="105" y="46">SCSS<tspan class="share" dx="4">3.8%</tspan></text></g><g><circle cx="4" cy="62" r="4" fill="#89e051"></circle><text x="16" y="66">Shell<tspan class="share" dx="4">3.8%</tspan></text></g></svg>
