@@ -1,13 +1,28 @@
 {
-  "generatedAt": "2026-12-21T15:47:01.983Z",
+  "generatedAt": "2026-12-22T14:22:01.981Z",
   "user": "MarcLlobet",
-  "activeSince": "2023-12-21",
+  "activeSince": "2023-12-22",
   "repositories": [
+    {
+      "name": "semantic-git",
+      "url": "https://github.com/MarcLlobet/semantic-git",
+      "description": "Commit messages that write themselves — Git aliases like git feat and git fix that write conventional commit messages and add the ticket ID from the branch name.",
+      "pushedAt": "2026-12-22T14:08:26Z",
+      "topics": [
+        "demo"
+      ],
+      "languages": [
+        "HTML",
+        "Shell"
+      ],
+      "technologies": [],
+      "packages": []
+    },
     {
       "name": "ts-only",
       "url": "https://github.com/MarcLlobet/ts-only",
       "description": "Keep a codebase TypeScript-only — a CLI and GitHub Action that fail when a JavaScript file is committed, tell you how to fix each one and only check the files git tracks.",
-      "pushedAt": "2026-12-20T22:49:47Z",
+      "pushedAt": "2026-12-22T01:10:20Z",
       "topics": [
         "ci",
         "cli",
@@ -39,6 +54,66 @@
         "typescript",
         "typescript-eslint",
         "yaml"
+      ]
+    },
+    {
+      "name": "pis-stop",
+      "url": "https://github.com/MarcLlobet/pis-stop",
+      "description": null,
+      "pushedAt": "2026-12-21T16:14:07Z",
+      "topics": [],
+      "languages": [
+        "TypeScript"
+      ],
+      "technologies": [
+        "React",
+        "Testing Library",
+        "Vite",
+        "Vitest",
+        "Tailwind CSS"
+      ],
+      "packages": [
+        "@eslint/js",
+        "@tailwindcss/vite",
+        "@testing-library/jest-dom",
+        "@testing-library/react",
+        "@testing-library/user-event",
+        "@types/leaflet",
+        "@types/node",
+        "@types/qrcode",
+        "@types/react",
+        "@types/react-dom",
+        "@untitledui/icons",
+        "@vitejs/plugin-react",
+        "@vitest/coverage-v8",
+        "ably",
+        "eslint",
+        "eslint-config-prettier",
+        "eslint-plugin-functional",
+        "eslint-plugin-jsx-a11y",
+        "eslint-plugin-react-hooks",
+        "eslint-plugin-simple-import-sort",
+        "globals",
+        "jiti",
+        "jsdom",
+        "leaflet",
+        "prettier",
+        "protomaps-leaflet",
+        "qrcode",
+        "react",
+        "react-aria-components",
+        "react-dom",
+        "react-leaflet",
+        "tailwind-merge",
+        "tailwindcss",
+        "tailwindcss-animate",
+        "tailwindcss-react-aria-components",
+        "ts-only",
+        "tsx",
+        "typescript",
+        "typescript-eslint",
+        "vite",
+        "vitest"
       ]
     },
     {
@@ -97,66 +172,6 @@
         "styled-components",
         "stylelint",
         "stylelint-config-recommended",
-        "ts-only",
-        "tsx",
-        "typescript",
-        "typescript-eslint",
-        "vite",
-        "vitest"
-      ]
-    },
-    {
-      "name": "pis-stop",
-      "url": "https://github.com/MarcLlobet/pis-stop",
-      "description": null,
-      "pushedAt": "2026-12-14T16:13:26Z",
-      "topics": [],
-      "languages": [
-        "TypeScript"
-      ],
-      "technologies": [
-        "React",
-        "Testing Library",
-        "Vite",
-        "Vitest",
-        "Tailwind CSS"
-      ],
-      "packages": [
-        "@eslint/js",
-        "@tailwindcss/vite",
-        "@testing-library/jest-dom",
-        "@testing-library/react",
-        "@testing-library/user-event",
-        "@types/leaflet",
-        "@types/node",
-        "@types/qrcode",
-        "@types/react",
-        "@types/react-dom",
-        "@untitledui/icons",
-        "@vitejs/plugin-react",
-        "@vitest/coverage-v8",
-        "ably",
-        "eslint",
-        "eslint-config-prettier",
-        "eslint-plugin-functional",
-        "eslint-plugin-jsx-a11y",
-        "eslint-plugin-react-hooks",
-        "eslint-plugin-simple-import-sort",
-        "globals",
-        "jiti",
-        "jsdom",
-        "leaflet",
-        "prettier",
-        "protomaps-leaflet",
-        "qrcode",
-        "react",
-        "react-aria-components",
-        "react-dom",
-        "react-leaflet",
-        "tailwind-merge",
-        "tailwindcss",
-        "tailwindcss-animate",
-        "tailwindcss-react-aria-components",
         "ts-only",
         "tsx",
         "typescript",
@@ -765,21 +780,6 @@
       ]
     },
     {
-      "name": "semantic-git",
-      "url": "https://github.com/MarcLlobet/semantic-git",
-      "description": "Commit messages that write themselves — Git aliases like git feat and git fix that write conventional commit messages and add the ticket ID from the branch name.",
-      "pushedAt": "2025-12-26T16:01:32Z",
-      "topics": [
-        "demo"
-      ],
-      "languages": [
-        "HTML",
-        "Shell"
-      ],
-      "technologies": [],
-      "packages": []
-    },
-    {
       "name": "atlesdevidessecretes",
       "url": "https://github.com/MarcLlobet/atlesdevidessecretes",
       "description": "An atlas of secret lives, in Catalan — over 120 chronicles and reflections moved from WordPress to a fast static Hugo site, with search and reading times.",
@@ -799,8 +799,8 @@
       "name": "TypeScript",
       "repositories": [
         "ts-only",
-        "MarcLlobet.github.io",
         "pis-stop",
+        "MarcLlobet.github.io",
         "gryphon",
         "wordle-app",
         "mobile-store",
@@ -814,11 +814,11 @@
     {
       "name": "HTML",
       "repositories": [
+        "semantic-git",
         "migma",
         "adventofcode",
         "scss-helpers",
         "pet-manager",
-        "semantic-git",
         "atlesdevidessecretes"
       ]
     },
@@ -856,8 +856,8 @@
     {
       "name": "React",
       "repositories": [
-        "MarcLlobet.github.io",
         "pis-stop",
+        "MarcLlobet.github.io",
         "gryphon",
         "wordle-app",
         "migma",
@@ -872,8 +872,8 @@
     {
       "name": "Vite",
       "repositories": [
-        "MarcLlobet.github.io",
         "pis-stop",
+        "MarcLlobet.github.io",
         "gryphon",
         "wordle-app",
         "mobile-store",
@@ -887,8 +887,8 @@
     {
       "name": "Vitest",
       "repositories": [
-        "MarcLlobet.github.io",
         "pis-stop",
+        "MarcLlobet.github.io",
         "gryphon",
         "wordle-app",
         "mobile-store",
@@ -901,8 +901,8 @@
     {
       "name": "Testing Library",
       "repositories": [
-        "MarcLlobet.github.io",
         "pis-stop",
+        "MarcLlobet.github.io",
         "gryphon",
         "mobile-store",
         "accordion-progress",
@@ -1015,8 +1015,8 @@
       "name": "jiti",
       "repositories": [
         "ts-only",
-        "MarcLlobet.github.io",
         "pis-stop",
+        "MarcLlobet.github.io",
         "wordle-app",
         "mobile-store",
         "pet-manager",
@@ -1026,8 +1026,8 @@
     {
       "name": "jsdom",
       "repositories": [
-        "MarcLlobet.github.io",
         "pis-stop",
+        "MarcLlobet.github.io",
         "gryphon",
         "mobile-store",
         "accordion-progress",
@@ -1038,8 +1038,8 @@
     {
       "name": "globals",
       "repositories": [
-        "MarcLlobet.github.io",
         "pis-stop",
+        "MarcLlobet.github.io",
         "accordion-progress",
         "gym-grid",
         "adventofcode",
@@ -1049,8 +1049,8 @@
     {
       "name": "tsx",
       "repositories": [
-        "MarcLlobet.github.io",
         "pis-stop",
+        "MarcLlobet.github.io",
         "wordle-app",
         "adventofcode",
         "pet-manager"
@@ -1223,8 +1223,8 @@
     {
       "name": "ts-only",
       "repositories": [
-        "MarcLlobet.github.io",
-        "pis-stop"
+        "pis-stop",
+        "MarcLlobet.github.io"
       ]
     },
     {
