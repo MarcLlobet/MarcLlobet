@@ -1,22 +1,29 @@
 {
-  "generatedAt": "2026-12-22T14:22:01.981Z",
+  "generatedAt": "2026-12-23T14:01:55.819Z",
   "user": "MarcLlobet",
-  "activeSince": "2023-12-22",
+  "activeSince": "2023-12-23",
   "repositories": [
     {
       "name": "semantic-git",
       "url": "https://github.com/MarcLlobet/semantic-git",
       "description": "Commit messages that write themselves — Git aliases like git feat and git fix that write conventional commit messages and add the ticket ID from the branch name.",
-      "pushedAt": "2026-12-22T14:08:26Z",
+      "pushedAt": "2026-12-23T13:05:10Z",
       "topics": [
         "demo"
       ],
       "languages": [
-        "HTML",
         "Shell"
       ],
       "technologies": [],
-      "packages": []
+      "packages": [
+        "@fontsource-variable/instrument-sans",
+        "@fontsource/commit-mono",
+        "ajv",
+        "bats",
+        "mermaid",
+        "vitepress",
+        "vitepress-plugin-mermaid"
+      ]
     },
     {
       "name": "ts-only",
@@ -814,7 +821,6 @@
     {
       "name": "HTML",
       "repositories": [
-        "semantic-git",
         "migma",
         "adventofcode",
         "scss-helpers",
@@ -1102,6 +1108,13 @@
       ]
     },
     {
+      "name": "ajv",
+      "repositories": [
+        "semantic-git",
+        "ts-only"
+      ]
+    },
+    {
       "name": "babel-jest",
       "repositories": [
         "image-gallery",
@@ -1266,9 +1279,21 @@
       ]
     },
     {
+      "name": "@fontsource-variable/instrument-sans",
+      "repositories": [
+        "semantic-git"
+      ]
+    },
+    {
       "name": "@fontsource-variable/source-sans-3",
       "repositories": [
         "accordion-progress"
+      ]
+    },
+    {
+      "name": "@fontsource/commit-mono",
+      "repositories": [
+        "semantic-git"
       ]
     },
     {
@@ -1344,12 +1369,6 @@
       ]
     },
     {
-      "name": "ajv",
-      "repositories": [
-        "ts-only"
-      ]
-    },
-    {
       "name": "autoprefixer",
       "repositories": [
         "users-by-colors"
@@ -1383,6 +1402,12 @@
       "name": "babel-plugin-transform-class-properties",
       "repositories": [
         "image-gallery"
+      ]
+    },
+    {
+      "name": "bats",
+      "repositories": [
+        "semantic-git"
       ]
     },
     {
@@ -1533,6 +1558,12 @@
       "name": "markdown-it",
       "repositories": [
         "ts-only"
+      ]
+    },
+    {
+      "name": "mermaid",
+      "repositories": [
+        "semantic-git"
       ]
     },
     {
@@ -1815,6 +1846,18 @@
       "name": "vite-plugin-vercel",
       "repositories": [
         "pet-manager"
+      ]
+    },
+    {
+      "name": "vitepress",
+      "repositories": [
+        "semantic-git"
+      ]
+    },
+    {
+      "name": "vitepress-plugin-mermaid",
+      "repositories": [
+        "semantic-git"
       ]
     },
     {
