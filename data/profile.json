@@ -1,15 +1,18 @@
 {
-  "generatedAt": "2026-12-24T14:05:34.278Z",
+  "generatedAt": "2026-12-25T14:02:07.431Z",
   "user": "MarcLlobet",
-  "activeSince": "2023-12-24",
+  "activeSince": "2023-12-25",
   "repositories": [
     {
       "name": "semantic-git",
       "url": "https://github.com/MarcLlobet/semantic-git",
       "description": "Commit messages that write themselves — Git aliases like git feat and git fix that write conventional commit messages and add the ticket ID from the branch name.",
-      "pushedAt": "2026-12-23T16:28:22Z",
+      "pushedAt": "2026-12-25T00:39:07Z",
       "topics": [
-        "demo"
+        "conventional-commits",
+        "demo",
+        "developer-tools",
+        "git"
       ],
       "languages": [
         "Shell"
